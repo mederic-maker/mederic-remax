@@ -1,9 +1,13 @@
 import twilio from 'twilio'
 
-const client = twilio(
-  process.env.TWILIO_ACCOUNT_SID!,
-  process.env.TWILIO_AUTH_TOKEN!
-)
+// Init paresseuse : évite de planter le build quand les clés Twilio sont absentes
+let _client: ReturnType<typeof twilio> | null = null
+function client(): ReturnType<typeof twilio> {
+  if (!_client) {
+    _client = twilio(process.env.TWILIO_ACCOUNT_SID!, process.env.TWILIO_AUTH_TOKEN!)
+  }
+  return _client
+}
 
 const FROM = process.env.TWILIO_PHONE_NUMBER!
 const BROKER_PHONE = process.env.TWILIO_PHONE_NUMBER!
@@ -17,7 +21,7 @@ export async function sendLeadWelcomeSms(lead: {
     `J'ai bien reçu votre demande et je vous reviens très bientôt. ` +
     `N'hésitez pas à m'appeler au 819-743-9192.`
 
-  return client.messages.create({ from: FROM, to: lead.phone, body })
+  return client().messages.create({ from: FROM, to: lead.phone, body })
 }
 
 // ── SMS de notif à Médéric quand lead arrive ─────────────────
@@ -28,12 +32,12 @@ export async function sendBrokerLeadAlert(lead: {
     `🏡 Nouveau lead : ${lead.first_name} ${lead.last_name}` +
     `${lead.phone ? ` · ${lead.phone}` : ''} · ${lead.email}`
 
-  return client.messages.create({ from: FROM, to: BROKER_PHONE, body })
+  return client().messages.create({ from: FROM, to: BROKER_PHONE, body })
 }
 
 // ── SMS manuel ────────────────────────────────────────────────
 export async function sendManualSms(to: string, body: string) {
-  return client.messages.create({
+  return client().messages.create({
     from: FROM,
     to,
     body: body + '\n\n— Médéric Souccar, RE/MAX Vision · 819-743-9192',

@@ -1,6 +1,11 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Init paresseuse : évite de planter le build quand RESEND_API_KEY est absent
+let _resend: Resend | null = null
+function resendClient(): Resend {
+  if (!_resend) _resend = new Resend(process.env.RESEND_API_KEY)
+  return _resend
+}
 
 const FROM = process.env.RESEND_FROM ?? 'Médéric Souccar <mederic@medericsouccar.com>'
 const BROKER_EMAIL = 'mederic@medericsouccar.com'
@@ -10,7 +15,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://medericsouccar.com
 export async function sendNewLeadNotification(lead: {
   first_name: string; last_name: string; email: string; phone?: string | null; message: string
 }) {
-  return resend.emails.send({
+  return resendClient().emails.send({
     from: FROM,
     to: BROKER_EMAIL,
     subject: `🏡 Nouveau lead — ${lead.first_name} ${lead.last_name}`,
@@ -44,7 +49,7 @@ export async function sendNewLeadNotification(lead: {
 export async function sendLeadWelcomeEmail(lead: {
   first_name: string; last_name: string; email: string
 }) {
-  return resend.emails.send({
+  return resendClient().emails.send({
     from: FROM,
     to: lead.email,
     subject: `Bonjour ${lead.first_name} — votre demande a bien été reçue`,
@@ -89,7 +94,7 @@ export async function sendFollowUpReminder(items: Array<{
     </tr>
   `).join('')
 
-  return resend.emails.send({
+  return resendClient().emails.send({
     from: FROM,
     to: BROKER_EMAIL,
     subject: `📅 ${items.length} follow-up(s) à faire aujourd'hui`,
@@ -119,7 +124,7 @@ export async function sendFollowUpReminder(items: Array<{
 
 // ── Email manuel à un lead ───────────────────────────────────
 export async function sendManualEmail(to: string, subject: string, body: string) {
-  return resend.emails.send({
+  return resendClient().emails.send({
     from: FROM,
     to,
     subject,

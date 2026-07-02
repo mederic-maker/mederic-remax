@@ -16,10 +16,16 @@ const config: Config = {
         light: '#d0d0d0',
         border: '#e4e4e0',
         bg: '#f9f9f7',
+        surface: '#f1f0ec',
+        accent: '#8f7247',
+        'accent-soft': '#f3ede2',
+      },
+      spacing: {
+        13: '3.25rem',
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Cormorant Garamond', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         '2xs': '10px',
@@ -28,6 +34,30 @@ const config: Config = {
         base: '13px',
         md: '14px',
         lg: '15px',
+      },
+      keyframes: {
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(24px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        'spin-slow': {
+          from: { transform: 'rotate(0deg)' },
+          to: { transform: 'rotate(360deg)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 1s ease both',
+        'spin-slow': 'spin-slow 24s linear infinite',
+        float: 'float 7s ease-in-out infinite',
       },
     },
   },

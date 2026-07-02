@@ -1,1 +1,21 @@
+# Dépendances
 node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environnement — ne JAMAIS committer les clés
+.env
+.env.local
+.env*.local
+
+# Système
+.DS_Store
+
+# TypeScript
+tsconfig.tsbuildinfo
+
+# Vercel
+.vercel/
+*.swp
