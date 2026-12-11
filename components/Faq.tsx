@@ -33,7 +33,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <div className="divide-y divide-line border-y border-line">
       {FAQ_ITEMS.map((item, i) => {
         const isOpen = open === i
         return (
@@ -43,19 +43,19 @@ export default function Faq() {
               aria-expanded={isOpen}
               className="w-full flex items-center justify-between gap-6 py-6 text-left group"
             >
-              <span className="font-serif text-xl md:text-2xl text-black group-hover:text-accent transition-colors">
+              <span className={`font-serif text-xl md:text-2xl transition-colors group-hover:text-white ${isOpen ? 'text-white' : 'text-fog'}`}>
                 {item.q}
               </span>
               <Plus
                 size={18}
-                className={`shrink-0 text-gray transition-transform duration-300 ${isOpen ? 'rotate-45 text-accent' : ''}`}
+                className={`shrink-0 text-ash transition-transform duration-300 ${isOpen ? 'rotate-45 text-snow' : ''}`}
               />
             </button>
             <div
               className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden">
-                <p className="pb-7 pr-10 text-md text-mid leading-[1.85] max-w-[640px]">{item.a}</p>
+                <p className="pb-7 pr-10 text-md text-fog leading-[1.85] max-w-[640px]">{item.a}</p>
               </div>
             </div>
           </div>

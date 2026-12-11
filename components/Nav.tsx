@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, Phone } from 'lucide-react'
 
 const LINKS = [
+  { label: 'Résultats', anchor: 'ventes' },
+  { label: 'Qui suis-je', anchor: 'about' },
+  { label: 'Méthode', anchor: 'methode' },
+  { label: 'Avis', anchor: 'avis' },
   { label: 'Propriétés', href: '/listings' },
-  { label: 'Services', anchor: 'services' },
-  { label: 'À propos', anchor: 'about' },
-  { label: 'FAQ', anchor: 'faq' },
 ]
 
 export default function Nav() {
@@ -39,29 +40,32 @@ export default function Nav() {
     <nav
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-md border-border shadow-[0_1px_20px_rgba(17,17,17,0.05)]'
-          : 'bg-white border-border'
+          ? 'bg-ink/75 backdrop-blur-xl border-white/10 shadow-[0_1px_24px_rgba(0,0,0,0.5)]'
+          : 'bg-ink/0 border-transparent'
       }`}
     >
-      <div className="section-pad py-[16px] flex items-center justify-between">
+      <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 py-[18px] flex items-center justify-between">
         <Link href="/" className="flex items-baseline gap-2.5 group" aria-label="Accueil">
-          <span className="font-serif text-xl font-medium text-black tracking-[0.02em]">
+          <span className="flex h-9 w-9 items-center justify-center self-center rounded-full border border-gold/50 font-serif text-md italic text-gold transition-colors group-hover:bg-gold group-hover:text-ink">
+            MS
+          </span>
+          <span className="font-serif text-xl font-medium text-snow tracking-[0.02em]">
             Médéric Souccar
           </span>
-          <span className="hidden sm:block text-2xs uppercase tracking-[0.16em] text-gray group-hover:text-accent transition-colors">
+          <span className="hidden sm:block text-2xs uppercase tracking-[0.16em] text-ash group-hover:text-snow transition-colors">
             RE/MAX Vision
           </span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-7">
           {LINKS.map((l) =>
             l.href ? (
               <Link
                 key={l.label}
                 href={l.href}
                 className={`text-xs tracking-[0.08em] uppercase transition-colors link-underline ${
-                  pathname === l.href ? 'text-black' : 'text-gray hover:text-black'
+                  pathname === l.href ? 'text-snow' : 'text-ash hover:text-snow'
                 }`}
               >
                 {l.label}
@@ -70,7 +74,7 @@ export default function Nav() {
               <button
                 key={l.label}
                 onClick={() => scrollTo(l.anchor!)}
-                className="text-xs text-gray tracking-[0.08em] uppercase hover:text-black transition-colors link-underline"
+                className="text-xs text-ash tracking-[0.08em] uppercase hover:text-snow transition-colors link-underline"
               >
                 {l.label}
               </button>
@@ -78,9 +82,9 @@ export default function Nav() {
           )}
           <a
             href="tel:+18197439192"
-            className="flex items-center gap-2 text-xs tracking-[0.06em] text-mid hover:text-accent transition-colors"
+            className="hidden lg:flex items-center gap-2 text-xs tracking-[0.06em] text-fog hover:text-gold transition-colors"
           >
-            <Phone size={13} strokeWidth={1.8} />
+            <Phone size={13} strokeWidth={1.8} className="text-gold" />
             819-743-9192
           </a>
           <button onClick={() => scrollTo('contact')} className="btn-dark !py-2.5 text-[11px]">
@@ -90,7 +94,7 @@ export default function Nav() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 -mr-2 text-black"
+          className="md:hidden p-2 -mr-2 text-snow"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={menuOpen}
@@ -101,8 +105,8 @@ export default function Nav() {
 
       {/* Mobile panel */}
       <div
-        className={`md:hidden overflow-hidden bg-white border-border transition-[max-height,opacity] duration-300 ease-out ${
-          menuOpen ? 'max-h-[420px] opacity-100 border-t' : 'max-h-0 opacity-0'
+        className={`md:hidden overflow-hidden bg-ink/95 backdrop-blur-xl border-white/10 transition-[max-height,opacity] duration-300 ease-out ${
+          menuOpen ? 'max-h-[520px] opacity-100 border-t' : 'max-h-0 opacity-0'
         }`}
       >
         <div className="px-6 py-6 flex flex-col gap-1">
@@ -111,7 +115,7 @@ export default function Nav() {
               <Link
                 key={l.label}
                 href={l.href}
-                className="py-3 font-serif text-2xl text-black border-b border-border"
+                className="py-3 font-serif text-2xl text-snow border-b border-line"
                 onClick={() => setMenuOpen(false)}
               >
                 {l.label}
@@ -120,7 +124,7 @@ export default function Nav() {
               <button
                 key={l.label}
                 onClick={() => scrollTo(l.anchor!)}
-                className="py-3 font-serif text-2xl text-black text-left border-b border-border"
+                className="py-3 font-serif text-2xl text-snow text-left border-b border-line"
               >
                 {l.label}
               </button>

@@ -1,9 +1,22 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Send } from 'lucide-react'
 
 export default function ContactForm({ listingId }: { listingId?: string }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const firstRef = useRef<HTMLInputElement>(null)
+
+  // Pré-remplit le message quand on choisit une intention ailleurs sur la page
+  useEffect(() => {
+    const onIntent = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail
+      if (messageRef.current && text) messageRef.current.value = text
+      setTimeout(() => firstRef.current?.focus({ preventScroll: true }), 700)
+    }
+    window.addEventListener('contact-intent', onIntent)
+    return () => window.removeEventListener('contact-intent', onIntent)
+  }, [])
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -30,15 +43,15 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
 
   if (status === 'sent') {
     return (
-      <div className="flex flex-col items-center justify-center text-center gap-4 py-14 px-6 border border-border rounded-sm bg-white animate-fade-up">
-        <CheckCircle2 size={40} strokeWidth={1.2} className="text-accent" />
-        <div className="font-serif text-2xl text-black">Message envoyé !</div>
-        <p className="text-sm text-gray max-w-[300px] leading-relaxed">
-          Merci pour votre confiance — je vous réponds personnellement dans les 24 heures.
+      <div className="flex flex-col items-center justify-center text-center gap-4 py-14 px-6 border border-line rounded-sm bg-ink2 animate-fade-up">
+        <CheckCircle2 size={40} strokeWidth={1.2} className="text-snow" />
+        <div className="font-serif text-2xl text-snow">Message envoyé !</div>
+        <p className="text-sm text-ash max-w-[300px] leading-relaxed">
+          Merci pour votre confiance — je vous réponds personnellement le jour même.
         </p>
         <button
           onClick={() => setStatus('idle')}
-          className="text-xs uppercase tracking-[0.1em] text-mid underline underline-offset-4 hover:text-black transition-colors"
+          className="text-xs uppercase tracking-[0.1em] text-fog underline underline-offset-4 hover:text-snow transition-colors"
         >
           Envoyer un autre message
         </button>
@@ -51,7 +64,7 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="cf-first" className="label">Prénom</label>
-          <input id="cf-first" name="first_name" required className="input-field" placeholder="Jean" autoComplete="given-name" />
+          <input ref={firstRef} id="cf-first" name="first_name" required className="input-field" placeholder="Jean" autoComplete="given-name" />
         </div>
         <div>
           <label htmlFor="cf-last" className="label">Nom</label>
@@ -63,12 +76,13 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
         <input id="cf-email" name="email" type="email" required className="input-field" placeholder="jean@exemple.com" autoComplete="email" />
       </div>
       <div>
-        <label htmlFor="cf-phone" className="label">Téléphone <span className="text-light normal-case">(optionnel)</span></label>
+        <label htmlFor="cf-phone" className="label">Téléphone <span className="text-ash normal-case">(optionnel)</span></label>
         <input id="cf-phone" name="phone" type="tel" className="input-field" placeholder="819-xxx-xxxx" autoComplete="tel" />
       </div>
       <div>
         <label htmlFor="cf-message" className="label">Message</label>
         <textarea
+          ref={messageRef}
           id="cf-message"
           name="message"
           required
@@ -93,7 +107,7 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
       </button>
 
       {status === 'error' && (
-        <p className="text-xs text-red-600 text-center">
+        <p className="text-xs text-red-400 text-center">
           Une erreur s&apos;est produite. Veuillez réessayer ou m&apos;appeler au{' '}
           <a href="tel:+18197439192" className="underline">819-743-9192</a>.
         </p>

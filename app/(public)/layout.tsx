@@ -3,10 +3,10 @@ import Footer from '@/components/Footer'
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="theme-dark min-h-screen flex flex-col">
       <Nav />
-      <main>{children}</main>
+      <main className="flex-1">{children}</main>
       <Footer />
-    </>
+    </div>
   )
 }

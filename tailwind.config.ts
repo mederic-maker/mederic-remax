@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Palette claire (CRM)
         black: '#111111',
         dark: '#1e1e1e',
         mid: '#3a3a3a',
@@ -17,8 +18,20 @@ const config: Config = {
         border: '#e4e4e0',
         bg: '#f9f9f7',
         surface: '#f1f0ec',
-        accent: '#8f7247',
-        'accent-soft': '#f3ede2',
+        // Palette sombre (site public) — noir, blanc, touches de gris
+        ink: '#0d0d0c',
+        ink2: '#141413',
+        ink3: '#1b1b1a',
+        line: '#2a2a28',
+        snow: '#f4f4f1',
+        fog: '#b8b8b2',
+        ash: '#8b8b85',
+        accent: '#d6d6d0',
+        'accent-soft': '#1e1e1d',
+        // Accent or (site public)
+        gold: '#d4b47a',
+        'gold-deep': '#a8874f',
+        'gold-pale': '#efe2c4',
       },
       spacing: {
         13: '3.25rem',
@@ -52,12 +65,23 @@ const config: Config = {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        glow: {
+          '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+          '50%': { opacity: '0.85', transform: 'scale(1.08)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fade-in 1s ease both',
         'spin-slow': 'spin-slow 24s linear infinite',
         float: 'float 7s ease-in-out infinite',
+        'float-slow': 'float 9s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
+        glow: 'glow 8s ease-in-out infinite',
       },
     },
   },

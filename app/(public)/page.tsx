@@ -1,56 +1,66 @@
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import ListingCard from '@/components/ListingCard'
 import ContactForm from '@/components/ContactForm'
 import Reveal from '@/components/Reveal'
-import StatCounter from '@/components/StatCounter'
 import Faq from '@/components/Faq'
-import {
-  ArrowDown,
-  ArrowRight,
-  KeyRound,
-  LineChart,
-  Search,
-  Phone,
-  Mail,
-  MapPin,
-  ShieldCheck,
-  Handshake,
-  Clock,
-} from 'lucide-react'
+import BigNumber, { type NumberFormat } from '@/components/home/BigNumber'
+import SalesBoard from '@/components/home/SalesBoard'
+import IntentPicker from '@/components/home/IntentPicker'
+import Todo from '@/components/home/Todo'
+import { AREAS, DRAFT, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
+import { ArrowRight, Clock, Handshake, Mail, MapPin, Phone, ShieldCheck, Star } from 'lucide-react'
 import type { Listing } from '@/types'
 
 export const dynamic = 'force-dynamic'
 
-const SERVICES = [
-  {
-    icon: Search,
-    title: 'Acheter',
-    text: "Recherche ciblée selon vos critères, visites accompagnées, négociation serrée et suivi complet jusqu'à la remise des clés chez le notaire.",
-  },
-  {
-    icon: KeyRound,
-    title: 'Vendre',
-    text: "Mise en marché soignée, diffusion Centris/MLS et réseau RE/MAX, mise en valeur de votre propriété et négociation pour en obtenir le meilleur prix.",
-  },
-  {
-    icon: LineChart,
-    title: 'Évaluation gratuite',
-    text: "Analyse comparative de marché détaillée pour connaître la vraie valeur de votre propriété — sans frais, sans engagement.",
-  },
-]
+const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
 
 const STEPS = [
-  { n: '01', title: 'Rencontre & évaluation', text: 'On discute de votre projet et je vous remets une évaluation documentée de votre propriété.' },
-  { n: '02', title: 'Mise en marché', text: 'Photos, fiche Centris/MLS, diffusion sur le réseau RE/MAX et auprès de mes acheteurs actifs.' },
-  { n: '03', title: 'Visites & offres', text: "J'organise les visites, je qualifie les acheteurs et je négocie chaque offre à votre avantage." },
-  { n: '04', title: 'Notaire & clés', text: "Je coordonne inspection, financement et notaire jusqu'à la signature. Vous n'avez qu'à célébrer." },
+  { n: '01', when: 'Avant le lancement', title: 'Préparer', text: 'Le bon prix, fixé avec les ventes récentes du secteur et pensé pour les filtres de recherche Centris. Photos pro et contenu de mise en marché.' },
+  { n: '02', when: 'Du jeudi au dimanche', title: 'Lancer', text: 'Mise en ligne le jeudi, juste avant la fin de semaine. Diffusion, publicité ciblée, porte-à-porte, puis visite libre le dimanche.' },
+  { n: '03', when: 'Jours 1 à 30', title: 'Accélérer', text: 'Visites, rétroaction des visiteurs, compte rendu chaque semaine. Bilans aux jours 14 et 30, chiffres à l’appui.' },
+  { n: '04', when: "De l'offre au notaire", title: 'Conclure', text: 'Chaque offre analysée avec vous, une négociation serrée, la période conditionnelle supervisée jusqu’à la signature.' },
 ]
 
 const VALUES = [
-  { icon: Clock, title: 'Disponible, vraiment', text: 'Réponse rapide, soirs et fins de semaine inclus. Votre projet ne prend pas de pause, moi non plus.' },
-  { icon: ShieldCheck, title: 'Encadré et rigoureux', text: "Courtier agréé, pratique encadrée par l'OACIQ : chaque étape est faite dans les règles de l'art." },
-  { icon: Handshake, title: 'Le client avant tout', text: "Des conseils francs, même quand ça veut dire attendre ou négocier plus fort. Votre intérêt d'abord." },
+  { icon: Clock, title: 'Une réponse le jour même', text: 'Vous me joignez directement. Et pendant la mise en marché, un compte rendu chaque semaine.' },
+  { icon: ShieldCheck, title: 'Tranquilli-T, à mes frais', text: 'La protection RE/MAX Tranquilli-T est incluse pour chaque client : délai, désistement et assistance juridique.' },
+  { icon: Handshake, title: 'Chaque offre analysée avec vous', text: 'Prix, financement, conditions, délais : on regarde tout ensemble, puis je négocie fermement.' },
 ]
+
+function Stars({ n = 5, size = 13 }: { n?: number; size?: number }) {
+  return (
+    <span className="flex gap-0.5 text-gold" aria-label={`${n} sur 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} size={size} fill={i < Math.round(n) ? 'currentColor' : 'none'} strokeWidth={1.5} />
+      ))}
+    </span>
+  )
+}
+
+function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      {PORTRAIT ? (
+        <Image
+          src={PORTRAIT}
+          alt="Médéric Souccar, courtier immobilier RE/MAX Vision à Gatineau"
+          fill
+          priority={priority}
+          className="object-cover object-top"
+          sizes="(max-width: 1024px) 100vw, 45vw"
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_35%,rgba(212,180,122,0.22),transparent_60%),linear-gradient(170deg,#1f1e1c,#0d0d0c)]">
+          <span className="text-gold-grad font-serif text-[120px] italic leading-none">MS</span>
+          <Todo>PORTRAIT</Todo>
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+    </div>
+  )
+}
 
 export default async function HomePage() {
   let listings: Listing[] = []
@@ -59,215 +69,283 @@ export default async function HomePage() {
     const { data } = await supabase
       .from('listings')
       .select('*')
-      .eq('featured', true)
+      .in('status', ['actif', 'sous_offre'])
+      .order('featured', { ascending: false })
       .order('created_at', { ascending: false })
       .limit(3)
     listings = data || []
-  } catch (e) {
+  } catch {
     listings = []
   }
 
+  const stats = computeStats()
+  const latest = SALES[0]
+
+  const tiles: { label: string; value: number | null; format: NumberFormat; suffix?: string; todo: string }[] = [
+    {
+      label: STATS.volumeYear ? `en ventes réalisées en ${STATS.volumeYear}` : 'en transactions conclues',
+      value: stats.volume,
+      format: 'money-compact',
+      suffix: STATS.volume != null ? '+' : '',
+      todo: 'volume vendu',
+    },
+    { label: 'transactions conclues', value: stats.transactions, format: 'int', todo: 'transactions' },
+    {
+      label: `vues sur mes réseaux${STATS.socialViewsPeriod ? ` ${STATS.socialViewsPeriod}` : ''}`,
+      value: STATS.socialViews,
+      format: 'int',
+      suffix: '+',
+      todo: 'vues réseaux',
+    },
+    {
+      label: STATS.googleCount ? `sur Google · ${STATS.googleCount} avis` : 'note moyenne sur Google',
+      value: STATS.googleRating,
+      format: 'decimal1',
+      suffix: ' ★',
+      todo: 'note Google',
+    },
+    { label: 'AEC en courtage résidentiel et commercial', value: STATS.aec, format: 'int', todo: 'formation' },
+    { label: 'jours en moyenne pour vendre', value: stats.avgDays, format: 'int', todo: 'délai moyen' },
+  ]
+  const shownTiles = (DRAFT ? tiles : tiles.filter((t) => t.value != null)).slice(0, 4)
+  const showSales = SALES.length > 0 || DRAFT
+  const showReviews = REVIEWS.length > 0 || DRAFT
+
   return (
     <>
-      {/* HERO */}
-      <section className="relative grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] min-h-[calc(100vh-63px)] border-b border-border">
-        <div className="section-pad py-16 lg:py-20 flex flex-col justify-center lg:border-r border-border">
-          <div className="eyebrow mb-[22px] animate-fade-up">Courtier immobilier — Gatineau</div>
-          <h1 className="font-serif text-[clamp(44px,5.5vw,76px)] font-normal leading-[1.06] tracking-[-0.01em] text-black mb-7 animate-fade-up [animation-delay:120ms]">
-            Vendre ou acheter<br />
-            <em className="italic font-light text-accent">avec confiance</em><br />
-            dans l&apos;Outaouais
-          </h1>
-          <p className="text-lg text-mid leading-[1.8] max-w-[440px] mb-11 animate-fade-up [animation-delay:240ms]">
-            Accompagnement personnalisé à chaque étape. Une connaissance approfondie
-            du marché de Gatineau et de ses environs pour maximiser votre transaction.
-          </p>
-          <div className="flex gap-4 flex-wrap animate-fade-up [animation-delay:360ms]">
-            <a href="/listings" className="btn-dark">
-              Voir les propriétés <ArrowRight size={13} strokeWidth={1.8} />
-            </a>
-            <a href="#contact" className="btn-ghost">Évaluation gratuite</a>
-          </div>
+      {/* ═════════════ HERO ═════════════ */}
+      <section className="grain relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-40 -top-40 h-[620px] w-[620px] animate-glow rounded-full bg-gold/[0.13] blur-[140px]" />
+          <div className="absolute -right-32 top-1/3 h-[520px] w-[520px] animate-glow rounded-full bg-[#5a4a2e]/30 blur-[140px] [animation-delay:-4s]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
         </div>
 
-        {/* Composition visuelle */}
-        <div className="relative bg-surface overflow-hidden hidden lg:flex items-center justify-center">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,#f3ede2_0%,transparent_60%)]" />
-          {/* Maison en ligne fine */}
-          <svg
-            viewBox="0 0 400 400"
-            className="relative w-[72%] max-w-[430px] text-black/70 animate-float"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            aria-hidden="true"
-          >
-            <path d="M60 210 L200 90 L340 210" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M90 185 V330 H310 V185" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M170 330 V250 H230 V330" strokeLinecap="round" strokeLinejoin="round" />
-            <rect x="115" y="235" width="34" height="40" rx="1" />
-            <rect x="251" y="235" width="34" height="40" rx="1" />
-            <path d="M115 255 h34 M132 235 v40 M251 255 h34 M268 235 v40" strokeWidth="0.7" />
-            <path d="M255 120 v-35 h22 v54" strokeLinecap="round" />
-            <path d="M186 250 v80 M214 250 v80" strokeWidth="0.5" />
-            <circle cx="222" cy="292" r="2.4" fill="currentColor" stroke="none" />
-            <path d="M40 330 H360" strokeLinecap="round" />
-            <path d="M200 90 L200 70 M188 78 L200 66 L212 78" strokeWidth="0.6" strokeLinecap="round" />
-          </svg>
+        <div className={`${wrap} relative grid min-h-[calc(100vh-72px)] grid-cols-1 items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20`}>
+          <div>
+            <div className="pill mb-8 animate-fade-up">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+              </span>
+              Courtier immobilier résidentiel · RE/MAX Vision
+            </div>
 
-          {/* Badge circulaire rotatif */}
-          <div className="absolute bottom-12 left-12 w-[132px] h-[132px]">
-            <svg viewBox="0 0 100 100" className="w-full h-full animate-spin-slow" aria-hidden="true">
-              <defs>
-                <path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
-              </defs>
-              <text className="fill-black/60" style={{ fontSize: '8.2px', letterSpacing: '2.4px' }}>
-                <textPath href="#circlePath">GATINEAU · AYLMER · OUTAOUAIS · RE/MAX ·</textPath>
-              </text>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-serif italic text-2xl text-accent">MS</span>
+            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(48px,6.6vw,96px)] font-normal leading-[0.98] tracking-[-0.02em] text-snow [animation-delay:100ms]">
+              Des résultats
+              <br />
+              qui se <em className="text-gold-grad pr-2 font-light italic">chiffrent.</em>
+            </h1>
+
+            <p className="mb-10 max-w-[520px] animate-fade-up text-lg leading-[1.8] text-fog [animation-delay:200ms]">
+              Moi, c&apos;est Médéric. Vendre, acheter ou évaluer à Gatineau&nbsp;: vous traitez avec moi du
+              début à la fin. Une stratégie claire, des conseils francs, une négociation serrée. Et des
+              chiffres réels pour le prouver.
+            </p>
+
+            <div className="max-w-[620px] animate-fade-up [animation-delay:300ms]">
+              <IntentPicker />
             </div>
           </div>
-        </div>
 
-        {/* Indicateur de défilement */}
-        <a
-          href="#stats"
-          aria-label="Défiler vers le bas"
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1.5 text-gray hover:text-black transition-colors"
-        >
-          <span className="text-2xs uppercase tracking-[0.2em]">Découvrir</span>
-          <ArrowDown size={14} strokeWidth={1.5} className="animate-bounce" />
-        </a>
-      </section>
-
-      {/* STATS */}
-      <section id="stats" className="grid grid-cols-2 lg:grid-cols-4 border-b border-border">
-        {[
-          { value: 5, suffix: '+', label: "Années d'expérience" },
-          { value: 100, suffix: '+', label: 'Transactions' },
-          { value: 98, suffix: '%', label: 'Clients satisfaits' },
-          { value: 1, prefix: '#', label: 'Gatineau-Aylmer' },
-        ].map((s, i) => (
-          <Reveal
-            key={s.label}
-            delay={i * 100}
-            className="px-8 lg:px-10 py-12 border-r border-border last:border-r-0 [&:nth-child(2)]:border-r-0 lg:[&:nth-child(2)]:border-r max-lg:[&:nth-child(-n+2)]:border-b"
-          >
-            <div className="font-serif text-5xl font-normal mb-2 text-black">
-              <StatCounter value={s.value} prefix={s.prefix ?? ''} suffix={s.suffix ?? ''} />
+          {/* Portrait + cartes flottantes */}
+          <div className="relative mx-auto w-full max-w-[460px] animate-fade-in [animation-delay:200ms] lg:max-w-none">
+            <div className="relative rounded-[32px] bg-gradient-to-b from-gold/50 via-white/10 to-transparent p-px">
+              <Portrait priority className="aspect-[4/5] rounded-[31px] bg-ink2" />
             </div>
-            <div className="text-sm text-gray uppercase tracking-widest">{s.label}</div>
-          </Reveal>
-        ))}
-      </section>
 
-      {/* SERVICES */}
-      <section id="services" className="section-pad py-24 border-b border-border">
-        <Reveal>
-          <div className="eyebrow mb-4">Services</div>
-          <h2 className="section-title mb-14 max-w-[560px]">
-            Un accompagnement complet, <em className="italic text-accent">de la première visite aux clés</em>
-          </h2>
-        </Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 120}>
-              <div className="group h-full bg-white border border-border p-9 card-hover relative overflow-hidden">
-                <div className="absolute top-0 left-0 h-[2px] w-0 bg-accent transition-all duration-500 group-hover:w-full" />
-                <s.icon size={26} strokeWidth={1.3} className="text-accent mb-6" />
-                <h3 className="font-serif text-2xl text-black mb-3">{s.title}</h3>
-                <p className="text-md text-mid leading-[1.85]">{s.text}</p>
+            {(STATS.googleRating != null || DRAFT) && (
+            <div className="glass absolute -left-4 top-10 animate-float rounded-2xl px-4 py-3 sm:-left-10">
+              {STATS.googleRating != null ? (
+                <>
+                  <div className="flex items-center gap-2">
+                    <span className="font-serif text-3xl text-snow">{STATS.googleRating.toLocaleString('fr-CA')}</span>
+                    <Stars n={STATS.googleRating} size={12} />
+                  </div>
+                  <div className="text-2xs uppercase tracking-[0.12em] text-ash">
+                    {STATS.googleCount ? `${STATS.googleCount} avis Google` : 'Avis Google'}
+                  </div>
+                </>
+              ) : (
+                <Todo>note Google</Todo>
+              )}
+            </div>
+            )}
+
+            {(stats.volume != null || DRAFT) && (
+              <div className="glass absolute -right-3 bottom-24 animate-float-slow rounded-2xl px-5 py-4 sm:-right-8">
+                <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-gold">
+                  {STATS.volumeYear ? `Ventes ${STATS.volumeYear}` : 'Volume conclu'}
+                </div>
+                {stats.volume != null ? (
+                  <>
+                    <div className="font-serif text-3xl text-snow">
+                      {(stats.volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
+                      {STATS.volume != null ? '+' : ''}
+                    </div>
+                    {latest && (
+                      <div className="text-xs text-fog">
+                        Dernière : {latest.price.toLocaleString('fr-CA')}&nbsp;$ · {latest.area}
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <Todo>volume vendu</Todo>
+                )}
               </div>
-            </Reveal>
-          ))}
+            )}
+
+            {REVIEWS[0] && (
+              <div className="glass absolute -bottom-6 left-6 hidden max-w-[260px] rounded-2xl px-5 py-4 sm:block">
+                <Stars n={REVIEWS[0].rating} size={11} />
+                <p className="mt-2 text-sm leading-snug text-snow">
+                  « {REVIEWS[0].text.length > 90 ? `${REVIEWS[0].text.slice(0, 88)}…` : REVIEWS[0].text} »
+                </p>
+                <div className="mt-1.5 text-2xs uppercase tracking-[0.12em] text-ash">{REVIEWS[0].name}</div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* FEATURED LISTINGS */}
-      {listings.length > 0 && (
-        <section id="listings" className="section-pad py-24 border-b border-border bg-white">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <div>
-              <div className="eyebrow mb-4">Propriétés en vedette</div>
-              <h2 className="section-title">Découvrez les inscriptions <em className="italic text-accent">du moment</em></h2>
-            </div>
-            <a href="/listings" className="btn-ghost shrink-0">
-              Tout voir <ArrowRight size={13} strokeWidth={1.8} />
-            </a>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {listings.map((l: Listing, i: number) => (
-              <Reveal key={l.id} delay={i * 120}>
-                <ListingCard listing={l} />
+      {/* ═════════════ CHIFFRES ═════════════ */}
+      {shownTiles.length > 0 && (
+        <section id="chiffres" className="relative border-y border-white/10 bg-ink2/60">
+          <div
+            className={`${wrap} grid grid-cols-2 lg:[grid-template-columns:var(--cols)]`}
+            style={{ '--cols': `repeat(${shownTiles.length}, minmax(0, 1fr))` } as React.CSSProperties}
+          >
+            {shownTiles.map((t, i) => (
+              <Reveal
+                key={t.todo}
+                delay={i * 90}
+                className="border-white/10 py-10 pr-6 max-lg:[&:nth-child(-n+2)]:border-b lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0"
+              >
+                <div className="mb-2 font-serif text-[clamp(38px,4.4vw,60px)] leading-none text-snow">
+                  {t.value != null ? (
+                    <BigNumber value={t.value} format={t.format} suffix={t.suffix} />
+                  ) : (
+                    <span className="text-white/20">—</span>
+                  )}
+                </div>
+                <div className="text-sm text-ash">{t.label}</div>
+                {t.value == null && <Todo className="mt-3">{t.todo}</Todo>}
               </Reveal>
             ))}
           </div>
         </section>
       )}
 
-      {/* PROCESSUS */}
-      <section className="section-pad py-24 border-b border-border">
-        <Reveal>
-          <div className="eyebrow mb-4">Comment ça se passe</div>
-          <h2 className="section-title mb-14 max-w-[520px]">
-            Vendre votre propriété <em className="italic text-accent">en 4 étapes claires</em>
-          </h2>
-        </Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
-          {STEPS.map((s, i) => (
-            <Reveal key={s.n} delay={i * 120}>
-              <div className="relative pt-6 border-t border-border group">
-                <div className="absolute top-0 left-0 h-px w-0 bg-accent transition-all duration-500 group-hover:w-full" />
-                <div className="font-serif italic text-4xl text-accent/70 mb-4">{s.n}</div>
-                <h3 className="font-serif text-xl text-black mb-2.5">{s.title}</h3>
-                <p className="text-md text-mid leading-[1.8]">{s.text}</p>
-              </div>
-            </Reveal>
+      {/* Bandeau des secteurs */}
+      <div className="mask-fade-x overflow-hidden border-b border-white/10 py-6" aria-hidden>
+        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
+          {[...AREAS, ...AREAS].map((a, i) => (
+            <span key={i} className="flex items-center gap-12 font-serif text-3xl italic text-white/25">
+              {a} <span className="h-1.5 w-1.5 rounded-full bg-gold/60" />
+            </span>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* À PROPOS */}
-      <section id="about" className="grid grid-cols-1 lg:grid-cols-2 border-b border-border bg-white">
-        <div className="relative bg-surface min-h-[420px] lg:min-h-0 lg:border-r border-border overflow-hidden flex items-center justify-center">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_70%,#f3ede2_0%,transparent_65%)]" />
-          <div className="relative text-center px-10">
-            <div className="font-serif italic text-[110px] leading-none text-accent/25 select-none" aria-hidden="true">MS</div>
-            <div className="font-serif text-3xl text-black -mt-8">Médéric Souccar</div>
-            <div className="mt-2 text-xs uppercase tracking-[0.18em] text-gray">
-              Courtier immobilier agréé · RE/MAX Vision
+      {/* ═════════════ VENTES RÉELLES ═════════════ */}
+      {showSales && (
+        <section id="ventes" className="py-24 md:py-32">
+          <div className={wrap}>
+            <Reveal className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <div className="eyebrow mb-5">Résultats</div>
+                <h2 className="font-serif text-[clamp(38px,5vw,72px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow">
+                  Les vrais chiffres.
+                  <br />
+                  <em className="font-light italic text-ash">Pas des promesses.</em>
+                </h2>
+              </div>
+              <div className="lg:pb-3">
+                <p className="text-lg leading-[1.8] text-fog">
+                  Une sélection de transactions conclues, chacune avec son prix réel. L&apos;adresse exacte
+                  reste confidentielle, par respect pour mes clients.
+                </p>
+                {stats.saleToListPct != null && (
+                  <p className="mt-4 text-md text-snow">
+                    En moyenne, mes vendeurs obtiennent{' '}
+                    <span className="text-gold">{stats.saleToListPct.toLocaleString('fr-CA')}&nbsp;%</span> du
+                    prix demandé.
+                  </p>
+                )}
+              </div>
+            </Reveal>
+            <SalesBoard sales={SALES} draft={DRAFT} />
+          </div>
+        </section>
+      )}
+
+      {/* ═════════════ QUI SUIS-JE ═════════════ */}
+      <section id="about" className="relative overflow-hidden border-y border-white/10 bg-ink2/40 py-24 md:py-32">
+        <div className={`${wrap} grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
+          <Reveal>
+            <div className="relative">
+              <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
+              <div className="glass absolute -bottom-6 right-6 rounded-2xl px-5 py-4">
+                <div className="font-serif text-2xl text-snow">Médéric Souccar</div>
+                <div className="text-2xs uppercase tracking-[0.16em] text-gold">Courtier immobilier · RE/MAX Vision</div>
+              </div>
+            </div>
+          </Reveal>
+
+          <div>
+            <Reveal>
+              <div className="eyebrow mb-5">Qui suis-je</div>
+              <h2 className="mb-7 font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
+                Un seul interlocuteur, <em className="font-light italic text-ash">du premier café aux clés.</em>
+              </h2>
+              <p className="mb-5 max-w-[580px] text-lg leading-[1.85] text-fog">
+                Originaire de Gatineau, je suis passé par la banque (TD Canada Trust) et la location
+                résidentielle avant de devenir courtier chez RE/MAX Vision. Je connais les acheteurs
+                d&apos;ici&nbsp;: ce qu&apos;ils cherchent et comment ils financent leur achat.
+              </p>
+              <p className="mb-8 max-w-[580px] text-lg leading-[1.85] text-fog">
+                Deux AEC en courtage résidentiel et commercial, une présence forte sur les réseaux sociaux,
+                et un plan concret pour chaque propriété.
+              </p>
+              <blockquote className="mb-12 max-w-[580px] border-l-2 border-gold pl-5 font-serif text-2xl italic leading-snug text-snow">
+                « Je ne mets pas votre propriété en vente. Je la mets en marché. »
+              </blockquote>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {VALUES.map((v, i) => (
+                <Reveal key={v.title} delay={i * 100}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-gold/40">
+                    <v.icon size={20} strokeWidth={1.4} className="mb-4 text-gold" />
+                    <h3 className="mb-2 text-md font-medium text-snow">{v.title}</h3>
+                    <p className="text-sm leading-[1.7] text-fog">{v.text}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </div>
-        <div className="section-pad py-24">
+      </section>
+
+      {/* ═════════════ MÉTHODE ═════════════ */}
+      <section id="methode" className="py-24 md:py-32">
+        <div className={wrap}>
           <Reveal>
-            <div className="eyebrow mb-4">À propos</div>
-            <h2 className="section-title mb-6">
-              Votre allié sur le marché <em className="italic text-accent">de l&apos;Outaouais</em>
+            <div className="eyebrow mb-5">La méthode</div>
+            <h2 className="mb-16 max-w-[720px] font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
+              Quatre phases. <em className="font-light italic text-ash">Zéro improvisation.</em>
             </h2>
-            <p className="text-lg text-mid leading-[1.85] mb-5 max-w-[520px]">
-              Courtier immobilier agréé chez RE/MAX Vision, j&apos;accompagne acheteurs et
-              vendeurs à Gatineau, Aylmer et partout dans l&apos;Outaouais. Plus de 100
-              transactions m&apos;ont appris une chose : chaque projet immobilier est unique,
-              et mérite une stratégie qui l&apos;est tout autant.
-            </p>
-            <p className="text-lg text-mid leading-[1.85] mb-10 max-w-[520px]">
-              Mon approche est simple — écouter d&apos;abord, conseiller franchement,
-              négocier fermement. Du café de la première rencontre à la poignée de main
-              chez le notaire, vous savez toujours où en est votre dossier.
-            </p>
           </Reveal>
-          <div className="flex flex-col gap-7">
-            {VALUES.map((v, i) => (
-              <Reveal key={v.title} delay={i * 100}>
-                <div className="flex gap-5">
-                  <v.icon size={22} strokeWidth={1.3} className="text-accent shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-serif text-xl text-black mb-1">{v.title}</h3>
-                    <p className="text-md text-mid leading-[1.8] max-w-[440px]">{v.text}</p>
+          <div className="relative grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <div aria-hidden className="absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-gold/60 via-white/10 to-transparent lg:block" />
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 120}>
+                <div className="group relative h-full">
+                  <div className="relative z-10 mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/10 bg-ink font-serif text-3xl italic text-gold transition-colors group-hover:border-gold">
+                    {s.n}
                   </div>
+                  <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-gold">{s.when}</div>
+                  <h3 className="mb-3 font-serif text-2xl text-snow">{s.title}</h3>
+                  <p className="text-md leading-[1.8] text-fog">{s.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -275,15 +353,107 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="section-pad py-24 border-b border-border">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12">
+      {/* ═════════════ TÉMOIGNAGES ═════════════ */}
+      {showReviews && (
+        <section id="avis" className="border-y border-white/10 bg-ink2/40 py-24 md:py-32">
+          <div className={wrap}>
+            <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-8">
+              <div>
+                <div className="eyebrow mb-5">Témoignages</div>
+                <h2 className="font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
+                  Ce que mes clients <em className="font-light italic text-ash">en disent.</em>
+                </h2>
+              </div>
+              {STATS.googleRating != null ? (
+                <a
+                  href={STATS.googleUrl ?? undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors hover:border-gold/40"
+                >
+                  <span className="font-serif text-4xl text-snow">{STATS.googleRating.toLocaleString('fr-CA')}</span>
+                  <span>
+                    <Stars n={STATS.googleRating} />
+                    <span className="mt-1 block text-xs text-ash">
+                      {STATS.googleCount ? `${STATS.googleCount} avis Google` : 'Avis Google'} →
+                    </span>
+                  </span>
+                </a>
+              ) : (
+                <Todo>note Google</Todo>
+              )}
+            </Reveal>
+
+            {REVIEWS.length > 0 ? (
+              <div className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6">
+                {REVIEWS.map((r, i) => (
+                  <Reveal key={i} delay={(i % 3) * 100} className="break-inside-avoid">
+                    <figure className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-colors hover:border-gold/30">
+                      <Stars n={r.rating} />
+                      <blockquote className="mt-5 font-serif text-xl leading-[1.5] text-snow">« {r.text} »</blockquote>
+                      <figcaption className="mt-6 flex items-center gap-3">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/15 text-sm text-gold">
+                          {r.name.charAt(0)}
+                        </span>
+                        <span>
+                          <span className="block text-md text-snow">{r.name}</span>
+                          {r.context && <span className="block text-xs text-ash">{r.context}</span>}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="flex h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-gold/40 bg-gold/[0.03]">
+                    <Stars />
+                    <Todo>REVIEWS</Todo>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* ═════════════ PROPRIÉTÉS ═════════════ */}
+      {listings.length > 0 && (
+        <section id="proprietes" className="py-24 md:py-32">
+          <div className={wrap}>
+            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div className="eyebrow mb-5">À vendre</div>
+                <h2 className="font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
+                  Mes inscriptions <em className="font-light italic text-ash">du moment.</em>
+                </h2>
+              </div>
+              <a href="/listings" className="btn-ghost shrink-0">
+                Toutes les propriétés <ArrowRight size={13} strokeWidth={1.8} />
+              </a>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {listings.map((l, i) => (
+                <Reveal key={l.id} delay={i * 120}>
+                  <ListingCard listing={l} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ═════════════ FAQ ═════════════ */}
+      <section id="faq" className={`py-24 md:py-32 ${listings.length > 0 ? 'border-t border-white/10' : ''}`}>
+        <div className={`${wrap} grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
           <Reveal>
-            <div className="eyebrow mb-4">FAQ</div>
-            <h2 className="section-title mb-5">Questions <em className="italic text-accent">fréquentes</em></h2>
-            <p className="text-md text-mid leading-[1.85] max-w-[360px]">
-              Vous ne trouvez pas votre réponse ? Écrivez-moi ou appelez-moi —
-              ça me fera plaisir d&apos;en discuter, sans engagement.
+            <div className="eyebrow mb-5">FAQ</div>
+            <h2 className="mb-5 font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
+              Questions <em className="font-light italic text-ash">fréquentes.</em>
+            </h2>
+            <p className="max-w-[360px] text-md leading-[1.85] text-fog">
+              Pas trouvé votre réponse&nbsp;? Appelez-moi ou écrivez-moi, sans engagement.
             </p>
           </Reveal>
           <Reveal delay={120}>
@@ -292,55 +462,56 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section id="contact" className="grid grid-cols-1 lg:grid-cols-2 bg-white">
-        <div className="section-pad py-24 lg:border-r border-border">
+      {/* ═════════════ CONTACT ═════════════ */}
+      <section id="contact" className="grain relative overflow-hidden border-t border-white/10 py-24 md:py-32">
+        <div aria-hidden className="pointer-events-none absolute -bottom-60 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gold/[0.10] blur-[150px]" />
+        <div className={`${wrap} relative grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20`}>
           <Reveal>
-            <div className="eyebrow mb-4">Me contacter</div>
-            <h2 className="section-title mb-6">Parlons de <em className="italic text-accent">votre projet</em></h2>
-            <p className="text-lg text-mid leading-[1.85] mb-10 max-w-[440px]">
-              Que vous souhaitiez acheter, vendre ou simplement connaître la valeur
-              de votre propriété, je réponds personnellement à chaque message —
-              en moins de 24 heures.
+            <div className="eyebrow mb-5">Me contacter</div>
+            <h2 className="mb-7 font-serif text-[clamp(42px,5.4vw,80px)] font-normal leading-[1] tracking-[-0.01em] text-snow">
+              Prêt à passer
+              <br />
+              <em className="text-gold-grad pr-2 font-light italic">à l&apos;action&nbsp;?</em>
+            </h2>
+            <p className="mb-10 max-w-[460px] text-lg leading-[1.85] text-fog">
+              Vendre, acheter ou simplement connaître la valeur de votre propriété&nbsp;: je réponds
+              personnellement à chaque message, le jour même.
             </p>
-            <ul className="flex flex-col gap-5">
-              <li>
-                <a href="tel:+18197439192" className="flex items-center gap-4 group">
-                  <span className="w-11 h-11 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent-soft transition-colors">
-                    <Phone size={16} strokeWidth={1.5} className="text-accent" />
-                  </span>
-                  <span>
-                    <span className="block text-2xs uppercase tracking-[0.14em] text-gray">Téléphone</span>
-                    <span className="text-md text-black group-hover:text-accent transition-colors">819-743-9192</span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:mederic@medericsouccar.com" className="flex items-center gap-4 group">
-                  <span className="w-11 h-11 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent-soft transition-colors">
-                    <Mail size={16} strokeWidth={1.5} className="text-accent" />
-                  </span>
-                  <span>
-                    <span className="block text-2xs uppercase tracking-[0.14em] text-gray">Courriel</span>
-                    <span className="text-md text-black group-hover:text-accent transition-colors">mederic@medericsouccar.com</span>
-                  </span>
-                </a>
-              </li>
-              <li className="flex items-center gap-4">
-                <span className="w-11 h-11 rounded-full border border-border flex items-center justify-center">
-                  <MapPin size={16} strokeWidth={1.5} className="text-accent" />
-                </span>
-                <span>
-                  <span className="block text-2xs uppercase tracking-[0.14em] text-gray">Secteurs desservis</span>
-                  <span className="text-md text-black">Gatineau · Aylmer · Outaouais</span>
-                </span>
-              </li>
+            <ul className="flex flex-col gap-4">
+              {[
+                { icon: Phone, label: 'Téléphone', value: '819 743-9192', href: 'tel:+18197439192' },
+                { icon: Mail, label: 'Courriel', value: 'mederic@medericsouccar.com', href: 'mailto:mederic@medericsouccar.com' },
+                { icon: MapPin, label: 'Bureau', value: '225, boul. de la Gappe, unité 102, Gatineau', href: null },
+              ].map((c) => {
+                const inner = (
+                  <>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors group-hover:border-gold group-hover:bg-gold/10">
+                      <c.icon size={17} strokeWidth={1.5} className="text-gold" />
+                    </span>
+                    <span>
+                      <span className="block text-2xs uppercase tracking-[0.14em] text-ash">{c.label}</span>
+                      <span className="text-md text-snow">{c.value}</span>
+                    </span>
+                  </>
+                )
+                return (
+                  <li key={c.label}>
+                    {c.href ? (
+                      <a href={c.href} className="group flex items-center gap-4">
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className="group flex items-center gap-4">{inner}</div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </Reveal>
-        </div>
-        <div className="section-pad py-24 bg-bg">
           <Reveal delay={120}>
-            <ContactForm />
+            <div className="glass rounded-3xl p-6 sm:p-9">
+              <ContactForm />
+            </div>
           </Reveal>
         </div>
       </section>

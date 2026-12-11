@@ -28,10 +28,10 @@ export default async function ListingsPage() {
     <div className="section-pad py-20 min-h-[60vh]">
       <div className="mb-14 max-w-[720px]">
         <div className="eyebrow mb-4 animate-fade-up">Propriétés</div>
-        <h1 className="font-serif text-[clamp(38px,4.5vw,56px)] font-normal leading-[1.1] text-black mb-4 animate-fade-up [animation-delay:100ms]">
-          Les inscriptions <em className="italic text-accent">du moment</em>
+        <h1 className="font-serif text-[clamp(38px,4.5vw,56px)] font-normal leading-[1.1] text-snow mb-4 animate-fade-up [animation-delay:100ms]">
+          Les inscriptions <em className="italic text-ash">du moment</em>
         </h1>
-        <p className="text-lg text-mid leading-[1.8] animate-fade-up [animation-delay:200ms]">
+        <p className="text-lg text-fog leading-[1.8] animate-fade-up [animation-delay:200ms]">
           Chaque propriété est présentée avec soin. Une question, une visite ?
           Contactez-moi directement depuis la fiche.
         </p>
@@ -39,8 +39,8 @@ export default async function ListingsPage() {
 
       {active.length > 0 && (
         <section className="mb-20">
-          <h2 className="text-xs uppercase tracking-[0.12em] text-gray mb-6 flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-accent inline-block" />
+          <h2 className="text-xs uppercase tracking-[0.12em] text-ash mb-6 flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-snow inline-block" />
             À vendre ({active.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -55,8 +55,8 @@ export default async function ListingsPage() {
 
       {others.length > 0 && (
         <section>
-          <h2 className="text-xs uppercase tracking-[0.12em] text-gray mb-6 flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-gray inline-block" />
+          <h2 className="text-xs uppercase tracking-[0.12em] text-ash mb-6 flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-ash inline-block" />
             Vendues ou sous offre ({others.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 opacity-80">
@@ -70,9 +70,9 @@ export default async function ListingsPage() {
       )}
 
       {(!listings || listings.length === 0) && (
-        <div className="border border-border bg-white px-8 py-16 text-center max-w-[560px]">
-          <p className="font-serif text-2xl text-black mb-3">Aucune inscription publique pour le moment</p>
-          <p className="text-md text-mid leading-[1.8] mb-8">
+        <div className="border border-line bg-ink2 px-8 py-16 text-center max-w-[560px]">
+          <p className="font-serif text-2xl text-snow mb-3">Aucune inscription publique pour le moment</p>
+          <p className="text-md text-fog leading-[1.8] mb-8">
             De nouvelles propriétés arrivent régulièrement — et certaines se vendent
             avant même d&apos;être affichées. Dites-moi ce que vous cherchez.
           </p>
