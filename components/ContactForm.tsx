@@ -61,6 +61,11 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="w-full flex flex-col gap-5">
+      {/* Champ piège anti-robots, invisible pour les humains */}
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="cf-website">Site web</label>
+        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="cf-first" className="label">Prénom</label>

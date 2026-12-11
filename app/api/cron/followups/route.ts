@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { sendFollowUpReminder } from '@/lib/email'
+import { sendPushToAll } from '@/lib/push'
 
 // Vercel cron déclenche cet endpoint tous les jours à 9h (EST = 13h UTC)
 // vercel.json : { "crons": [{ "path": "/api/cron/followups", "schedule": "0 13 * * *" }] }
@@ -54,15 +55,11 @@ export async function GET(req: NextRequest) {
   await sendFollowUpReminder(items)
 
   // Envoyer push notification
-  await fetch(`${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/api/push/send`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      title: `📅 ${items.length} follow-up${items.length > 1 ? 's' : ''} à faire`,
-      body: items.map((i) => i.name).join(', '),
-      url: '/crm/leads',
-    }),
-  })
+  await sendPushToAll({
+    title: `📅 ${items.length} follow-up${items.length > 1 ? 's' : ''} à faire`,
+    body: items.map((i) => i.name).join(', '),
+    url: '/crm/leads',
+  }).catch(() => null)
 
   // Marquer comme envoyé
   if (leads?.length) {

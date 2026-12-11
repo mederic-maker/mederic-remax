@@ -5,7 +5,7 @@ import type { Listing } from '@/types'
 import { formatPrice } from '@/lib/format'
 
 const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  actif:      { label: 'À vendre',   cls: 'bg-gold text-ink' },
+  actif:      { label: 'À vendre',   cls: 'bg-crimson text-white' },
   sous_offre: { label: 'Sous offre', cls: 'bg-fog text-ink' },
   vendu:      { label: 'Vendu',      cls: 'bg-ink3 text-fog border border-line' },
   retiré:     { label: 'Retiré',     cls: 'bg-ink3 text-ash border border-line' },
@@ -17,7 +17,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
 
   return (
     <Link href={`/listings/${listing.id}`} className="group block">
-      <article className="bg-ink2 border border-white/10 rounded-2xl group-hover:border-gold/40 overflow-hidden cursor-pointer card-hover h-full">
+      <article className="bg-ink2 border border-white/10 rounded-2xl group-hover:border-crimson/40 overflow-hidden cursor-pointer card-hover h-full">
         <div className="h-[230px] overflow-hidden bg-ink3 relative">
           {photo ? (
             <Image

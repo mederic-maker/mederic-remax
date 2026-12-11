@@ -10,7 +10,10 @@ function client(): ReturnType<typeof twilio> {
 }
 
 const FROM = process.env.TWILIO_PHONE_NUMBER!
-const BROKER_PHONE = process.env.TWILIO_PHONE_NUMBER!
+// Avant : l'alerte partait vers le numéro Twilio lui-même. Elle va maintenant au cellulaire de Médéric.
+const BROKER_PHONE = process.env.BROKER_PHONE ?? '+18197439192'
+export const canSms = () =>
+  Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_PHONE_NUMBER)
 
 // ── SMS de bienvenue automatique au lead ─────────────────────
 export async function sendLeadWelcomeSms(lead: {
@@ -26,11 +29,12 @@ export async function sendLeadWelcomeSms(lead: {
 
 // ── SMS de notif à Médéric quand lead arrive ─────────────────
 export async function sendBrokerLeadAlert(lead: {
-  first_name: string; last_name: string; phone?: string | null; email: string
+  first_name: string; last_name: string; phone?: string | null; email: string; message?: string
 }) {
   const body =
-    `🏡 Nouveau lead : ${lead.first_name} ${lead.last_name}` +
-    `${lead.phone ? ` · ${lead.phone}` : ''} · ${lead.email}`
+    `Nouveau message du site : ${lead.first_name} ${lead.last_name}` +
+    `${lead.phone ? ` · ${lead.phone}` : ''} · ${lead.email}` +
+    (lead.message ? `\n« ${lead.message.slice(0, 220)} »` : '')
 
   return client().messages.create({ from: FROM, to: BROKER_PHONE, body })
 }

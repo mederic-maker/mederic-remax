@@ -1,70 +1,88 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
-import { sendNewLeadNotification, sendLeadWelcomeEmail } from '@/lib/email'
-import { sendLeadWelcomeSms, sendBrokerLeadAlert } from '@/lib/sms'
+import { sendNewLeadNotification, sendLeadWelcomeEmail, canEmailBroker, canEmailLeads } from '@/lib/email'
+import { sendLeadWelcomeSms, sendBrokerLeadAlert, canSms } from '@/lib/sms'
+import { sendPushToAll } from '@/lib/push'
 import { z } from 'zod'
 
 const leadSchema = z.object({
-  first_name: z.string().min(1),
-  last_name:  z.string().min(1),
-  email:      z.string().email(),
-  phone:      z.string().optional().nullable(),
-  message:    z.string().min(1),
+  first_name: z.string().trim().min(1).max(80),
+  last_name:  z.string().trim().min(1).max(80),
+  email:      z.string().trim().email().max(160),
+  phone:      z.string().trim().max(40).optional().nullable(),
+  message:    z.string().trim().min(1).max(4000),
   listing_id: z.string().uuid().optional().nullable(),
+  // Champ piège invisible : rempli seulement par les robots
+  website:    z.string().optional().nullable(),
 })
 
 export async function POST(req: NextRequest) {
+  let body: unknown
   try {
-    const body = await req.json()
-    const parsed = leadSchema.safeParse(body)
-    if (!parsed.success) {
-      return NextResponse.json({ error: 'Données invalides' }, { status: 400 })
-    }
-    const data = parsed.data as {
-      first_name: string; last_name: string; email: string
-      phone?: string | null; message: string; listing_id?: string | null
-    }
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ error: 'Données invalides' }, { status: 400 })
+  }
+  const parsed = leadSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Données invalides' }, { status: 400 })
+  }
+  const { website, ...data } = parsed.data
+  if (website) return NextResponse.json({ ok: true }, { status: 201 }) // robot : on ignore poliment
+  const phone = data.phone || null
 
+  // 1. Enregistrer le lead (sans bloquer les notifications si la base est en panne)
+  let leadId: string | null = null
+  try {
     const supabase = createServiceClient()
     const { data: lead, error } = await supabase
       .from('leads')
-      .insert({ ...data, stage: 'nouveau' })
-      .select()
+      .insert({ ...data, phone, stage: 'nouveau' })
+      .select('id')
       .single()
-
     if (error) throw error
-
-    // ── Automations (non-bloquantes) ──────────────────────────
-    await Promise.allSettled([
-      // Notif push CRM
-      fetch(`${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/api/push/send`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: `🏡 Nouveau lead — ${data.first_name} ${data.last_name}`,
-          body: data.message.slice(0, 100),
-          url: '/crm/leads',
-        }),
-      }),
-      // Email à Médéric
-      sendNewLeadNotification(data),
-      // Email de bienvenue au lead
-      sendLeadWelcomeEmail(data).then(() =>
-        supabase.from('leads').update({ auto_email_sent: true }).eq('id', lead.id)
-      ),
-      // SMS à Médéric
-      sendBrokerLeadAlert(data),
-      // SMS de bienvenue au lead (si numéro fourni)
-      data.phone
-        ? sendLeadWelcomeSms({ first_name: data.first_name, phone: data.phone }).then(() =>
-            supabase.from('leads').update({ auto_sms_sent: true }).eq('id', lead.id)
-          )
-        : Promise.resolve(),
-    ])
-
-    return NextResponse.json({ ok: true, id: lead.id }, { status: 201 })
+    leadId = lead.id
   } catch (e) {
-    console.error('[leads POST]', e)
+    console.error('[leads] enregistrement échoué', e)
+  }
+
+  // 2. Avertir Médéric : courriel, texto et notification push, en parallèle
+  const lead = { ...(data as { first_name: string; last_name: string; email: string; message: string }), phone }
+  const tasks: Record<string, Promise<unknown>> = {
+    push: sendPushToAll({
+      title: `Nouveau message : ${data.first_name} ${data.last_name}`,
+      body: data.message.slice(0, 120),
+      url: '/crm/leads',
+    }),
+  }
+  if (canEmailBroker()) tasks.courriel = sendNewLeadNotification(lead)
+  if (canSms()) tasks.texto = sendBrokerLeadAlert(lead)
+  if (canEmailLeads()) tasks.bienvenue = sendLeadWelcomeEmail(lead)
+  if (canSms() && phone) tasks.texto_client = sendLeadWelcomeSms({ first_name: data.first_name, phone })
+
+  const names = Object.keys(tasks)
+  const results = await Promise.allSettled(Object.values(tasks))
+  const report = Object.fromEntries(
+    names.map((n, i) => [
+      n,
+      results[i].status === 'fulfilled' ? 'ok' : String((results[i] as PromiseRejectedResult).reason),
+    ])
+  )
+  console.log('[leads] notifications', JSON.stringify({ leadId, ...report }))
+
+  if (leadId) {
+    const updates: Record<string, boolean> = {}
+    if (report.bienvenue === 'ok') updates.auto_email_sent = true
+    if (report.texto_client === 'ok') updates.auto_sms_sent = true
+    if (Object.keys(updates).length) {
+      await createServiceClient().from('leads').update(updates).eq('id', leadId)
+    }
+  }
+
+  const notified = report.courriel === 'ok' || report.texto === 'ok'
+  // Échec seulement si rien n'a été ni enregistré ni envoyé
+  if (!leadId && !notified) {
     return NextResponse.json({ error: 'Erreur serveur' }, { status: 500 })
   }
+  return NextResponse.json({ ok: true }, { status: 201 })
 }

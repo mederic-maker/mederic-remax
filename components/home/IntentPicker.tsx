@@ -40,16 +40,16 @@ export default function IntentPicker() {
           <button
             key={it.title}
             onClick={() => goToContact(it.message)}
-            className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-gold/[0.07] sm:flex-col sm:items-start"
+            className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson-bright/60 hover:bg-crimson/[0.12] sm:flex-col sm:items-start"
           >
-            <it.icon size={18} strokeWidth={1.5} className="shrink-0 text-gold" />
+            <it.icon size={18} strokeWidth={1.5} className="shrink-0 text-crimson-bright" />
             <span className="flex-1">
               <span className="block text-md text-snow">{it.title}</span>
               <span className="block text-xs text-ash">{it.sub}</span>
             </span>
             <ArrowUpRight
               size={14}
-              className="text-ash transition-colors group-hover:text-gold sm:hidden"
+              className="text-ash transition-colors group-hover:text-crimson-bright sm:hidden"
             />
           </button>
         ))}

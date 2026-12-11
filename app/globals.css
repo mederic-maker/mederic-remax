@@ -9,8 +9,8 @@
   ::selection { background-color: #3a3a3a; color: #ffffff; }
 
   /* Site public — thème sombre */
-  .theme-dark { background-color: #0d0d0c; color: #f4f4f1; }
-  .theme-dark ::selection { background-color: #d4b47a; color: #0d0d0c; }
+  .theme-dark { background-color: #05070c; color: #f3f5fa; }
+  .theme-dark ::selection { background-color: #b3121f; color: #ffffff; }
 }
 
 @layer components {
@@ -53,21 +53,21 @@
 
   /* ── Surcharges thème sombre (site public seulement) ─────────── */
   .theme-dark .btn-dark {
-    @apply bg-gold text-ink border-gold font-medium rounded-full hover:bg-gold-pale hover:border-gold-pale
-    hover:shadow-[0_10px_36px_rgba(212,180,122,0.28)];
+    @apply bg-crimson text-white border-crimson font-medium rounded-full hover:bg-crimson-bright hover:border-crimson-bright
+    hover:shadow-[0_10px_40px_rgba(229,48,62,0.35)];
   }
   .theme-dark .btn-ghost {
     @apply text-snow border-snow/25 rounded-full hover:bg-snow hover:text-ink hover:border-snow;
   }
   .theme-dark .eyebrow {
-    @apply text-gold before:bg-gold;
+    @apply text-navy-soft before:bg-crimson-bright;
   }
   .theme-dark .section-title {
     @apply text-snow;
   }
   .theme-dark .input-field {
-    @apply bg-ink2 border-line text-snow placeholder-[#4d4d49]
-    focus:border-snow/50 focus:ring-white/5;
+    @apply bg-ink2/80 border-line text-snow placeholder-[#4a5268] rounded-xl
+    focus:border-navy-bright/70 focus:ring-navy-bright/20;
   }
   .theme-dark .label {
     @apply text-fog;
@@ -88,14 +88,17 @@
     @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04]
     px-4 py-1.5 text-xs tracking-[0.08em] text-fog backdrop-blur;
   }
-  /* Texte doré dégradé */
-  .text-gold-grad {
-    @apply bg-gradient-to-r from-gold-pale via-gold to-gold-deep bg-clip-text text-transparent;
+  /* Texte dégradé bleu → rouge (couleurs RE/MAX) */
+  .text-brand-grad {
+    @apply bg-gradient-to-r from-navy-soft via-[#e8eefc] to-crimson-bright bg-clip-text text-transparent;
+  }
+  .text-red-grad {
+    @apply bg-gradient-to-r from-crimson-soft via-crimson-bright to-crimson bg-clip-text text-transparent;
   }
   /* Trou à combler (visible en développement seulement) */
   .todo {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-dashed border-gold/60
-    bg-gold/[0.06] px-3 py-1 font-sans text-xs uppercase tracking-[0.12em] text-gold;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-dashed border-crimson-bright/60
+    bg-crimson/[0.08] px-3 py-1 font-sans text-xs uppercase tracking-[0.12em] text-crimson-soft;
   }
 }
 
@@ -109,6 +112,9 @@
     opacity: 0.06;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
   }
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
@@ -130,7 +136,9 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .animate-fade-up, .animate-fade-in, .animate-spin-slow, .animate-float, .animate-float-slow, .animate-marquee, .animate-glow { animation: none !important; }
+    .animate-fade-up, .animate-fade-in, .animate-spin-slow, .animate-float, .animate-float-slow, .animate-marquee, .animate-marquee-slow, .animate-kenburns, .animate-glow { animation: none !important; }
+    .animate-hero-fade { animation: none !important; opacity: 0; }
+    .animate-hero-fade:first-child { opacity: 1; }
     * { transition-duration: 0.01ms !important; }
   }
 }

@@ -1,6 +1,4 @@
 import Image from 'next/image'
-import { createClient } from '@/lib/supabase/server'
-import ListingCard from '@/components/ListingCard'
 import ContactForm from '@/components/ContactForm'
 import Reveal from '@/components/Reveal'
 import Faq from '@/components/Faq'
@@ -8,11 +6,11 @@ import BigNumber, { type NumberFormat } from '@/components/home/BigNumber'
 import SalesBoard from '@/components/home/SalesBoard'
 import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
-import { AREAS, DRAFT, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
-import { ArrowRight, Clock, Handshake, Mail, MapPin, Phone, ShieldCheck, Star } from 'lucide-react'
-import type { Listing } from '@/types'
-
-export const dynamic = 'force-dynamic'
+import HeroBackdrop from '@/components/home/HeroBackdrop'
+import ListingsGrid from '@/components/home/ListingsGrid'
+import ReviewTicker, { GoogleG, Stars } from '@/components/home/ReviewTicker'
+import { AREAS, DRAFT, HERO_IMAGES, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
+import { Clock, Handshake, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 
 const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
 
@@ -29,16 +27,6 @@ const VALUES = [
   { icon: Handshake, title: 'Chaque offre analysée avec vous', text: 'Prix, financement, conditions, délais : on regarde tout ensemble, puis je négocie fermement.' },
 ]
 
-function Stars({ n = 5, size = 13 }: { n?: number; size?: number }) {
-  return (
-    <span className="flex gap-0.5 text-gold" aria-label={`${n} sur 5`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} fill={i < Math.round(n) ? 'currentColor' : 'none'} strokeWidth={1.5} />
-      ))}
-    </span>
-  )
-}
-
 function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
@@ -52,8 +40,7 @@ function Portrait({ className = '', priority = false }: { className?: string; pr
           sizes="(max-width: 1024px) 100vw, 45vw"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[radial-gradient(circle_at_50%_35%,rgba(212,180,122,0.22),transparent_60%),linear-gradient(170deg,#1f1e1c,#0d0d0c)]">
-          <span className="text-gold-grad font-serif text-[120px] italic leading-none">MS</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[linear-gradient(170deg,#0d1424,#05070c)]">
           <Todo>PORTRAIT</Todo>
         </div>
       )}
@@ -62,22 +49,7 @@ function Portrait({ className = '', priority = false }: { className?: string; pr
   )
 }
 
-export default async function HomePage() {
-  let listings: Listing[] = []
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('listings')
-      .select('*')
-      .in('status', ['actif', 'sous_offre'])
-      .order('featured', { ascending: false })
-      .order('created_at', { ascending: false })
-      .limit(3)
-    listings = data || []
-  } catch {
-    listings = []
-  }
-
+export default function HomePage() {
   const stats = computeStats()
   const latest = SALES[0]
 
@@ -110,101 +82,95 @@ export default async function HomePage() {
   const shownTiles = (DRAFT ? tiles : tiles.filter((t) => t.value != null)).slice(0, 4)
   const showSales = SALES.length > 0 || DRAFT
   const showReviews = REVIEWS.length > 0 || DRAFT
+  const googleTile = STATS.googleRating != null
 
   return (
     <>
       {/* ═════════════ HERO ═════════════ */}
-      <section className="grain relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-40 -top-40 h-[620px] w-[620px] animate-glow rounded-full bg-gold/[0.13] blur-[140px]" />
-          <div className="absolute -right-32 top-1/3 h-[520px] w-[520px] animate-glow rounded-full bg-[#5a4a2e]/30 blur-[140px] [animation-delay:-4s]" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        </div>
+      <section className="grain relative -mt-[76px] overflow-hidden pt-[76px]">
+        <HeroBackdrop images={HERO_IMAGES} />
 
-        <div className={`${wrap} relative grid min-h-[calc(100vh-72px)] grid-cols-1 items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-20`}>
+        <div className={`${wrap} relative grid min-h-[calc(100svh-150px)] grid-cols-1 items-center gap-14 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-16`}>
           <div>
             <div className="pill mb-8 animate-fade-up">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-bright opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-crimson-bright" />
               </span>
               Courtier immobilier résidentiel · RE/MAX Vision
             </div>
 
-            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(48px,6.6vw,96px)] font-normal leading-[0.98] tracking-[-0.02em] text-snow [animation-delay:100ms]">
+            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(50px,7vw,104px)] font-normal leading-[0.95] tracking-[-0.02em] text-snow [animation-delay:100ms]">
               Des résultats
               <br />
-              qui se <em className="text-gold-grad pr-2 font-light italic">chiffrent.</em>
+              qui se <em className="text-brand-grad pr-3 font-light italic">chiffrent.</em>
             </h1>
 
-            <p className="mb-10 max-w-[520px] animate-fade-up text-lg leading-[1.8] text-fog [animation-delay:200ms]">
+            <p className="mb-10 max-w-[540px] animate-fade-up text-lg leading-[1.8] text-fog [animation-delay:200ms]">
               Moi, c&apos;est Médéric. Vendre, acheter ou évaluer à Gatineau&nbsp;: vous traitez avec moi du
               début à la fin. Une stratégie claire, des conseils francs, une négociation serrée. Et des
               chiffres réels pour le prouver.
             </p>
 
-            <div className="max-w-[620px] animate-fade-up [animation-delay:300ms]">
+            <div className="max-w-[640px] animate-fade-up [animation-delay:300ms]">
               <IntentPicker />
             </div>
           </div>
 
           {/* Portrait + cartes flottantes */}
-          <div className="relative mx-auto w-full max-w-[460px] animate-fade-in [animation-delay:200ms] lg:max-w-none">
-            <div className="relative rounded-[32px] bg-gradient-to-b from-gold/50 via-white/10 to-transparent p-px">
-              <Portrait priority className="aspect-[4/5] rounded-[31px] bg-ink2" />
+          <div className="relative mx-auto w-full max-w-[440px] animate-fade-in [animation-delay:200ms] lg:max-w-none">
+            <div className="relative rounded-[34px] bg-gradient-to-br from-navy-bright/70 via-white/10 to-crimson/70 p-px shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
+              <Portrait priority className="aspect-[4/5] rounded-[33px] bg-ink2" />
             </div>
 
-            {(STATS.googleRating != null || DRAFT) && (
-            <div className="glass absolute -left-4 top-10 animate-float rounded-2xl px-4 py-3 sm:-left-10">
-              {STATS.googleRating != null ? (
-                <>
-                  <div className="flex items-center gap-2">
-                    <span className="font-serif text-3xl text-snow">{STATS.googleRating.toLocaleString('fr-CA')}</span>
-                    <Stars n={STATS.googleRating} size={12} />
-                  </div>
-                  <div className="text-2xs uppercase tracking-[0.12em] text-ash">
-                    {STATS.googleCount ? `${STATS.googleCount} avis Google` : 'Avis Google'}
-                  </div>
-                </>
-              ) : (
-                <Todo>note Google</Todo>
-              )}
-            </div>
+            {googleTile && (
+              <a
+                href={STATS.googleUrl ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass absolute -left-4 top-10 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:border-white/25 sm:-left-12"
+              >
+                <GoogleG size={26} />
+                <span>
+                  <span className="flex items-center gap-2">
+                    <span className="font-serif text-3xl leading-none text-snow">{STATS.googleRating!.toLocaleString('fr-CA')}</span>
+                    <Stars n={STATS.googleRating!} size={12} />
+                  </span>
+                  <span className="text-2xs uppercase tracking-[0.12em] text-ash">{STATS.googleCount} avis Google</span>
+                </span>
+              </a>
             )}
 
-            {(stats.volume != null || DRAFT) && (
-              <div className="glass absolute -right-3 bottom-24 animate-float-slow rounded-2xl px-5 py-4 sm:-right-8">
-                <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-gold">
+            {stats.volume != null && (
+              <div className="glass absolute -right-3 bottom-24 animate-float-slow rounded-2xl px-5 py-4 sm:-right-10">
+                <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-crimson-soft">
                   {STATS.volumeYear ? `Ventes ${STATS.volumeYear}` : 'Volume conclu'}
                 </div>
-                {stats.volume != null ? (
-                  <>
-                    <div className="font-serif text-3xl text-snow">
-                      {(stats.volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
-                      {STATS.volume != null ? '+' : ''}
-                    </div>
-                    {latest && (
-                      <div className="text-xs text-fog">
-                        Dernière : {latest.price.toLocaleString('fr-CA')}&nbsp;$ · {latest.area}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Todo>volume vendu</Todo>
+                <div className="font-serif text-4xl leading-none text-snow">
+                  {(stats.volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
+                  {STATS.volume != null ? '+' : ''}
+                </div>
+                {latest && (
+                  <div className="mt-1 text-xs text-fog">
+                    Dernière : {latest.price.toLocaleString('fr-CA')}&nbsp;$ · {latest.area}
+                  </div>
                 )}
               </div>
             )}
 
-            {REVIEWS[0] && (
-              <div className="glass absolute -bottom-6 left-6 hidden max-w-[260px] rounded-2xl px-5 py-4 sm:block">
-                <Stars n={REVIEWS[0].rating} size={11} />
-                <p className="mt-2 text-sm leading-snug text-snow">
-                  « {REVIEWS[0].text.length > 90 ? `${REVIEWS[0].text.slice(0, 88)}…` : REVIEWS[0].text} »
-                </p>
-                <div className="mt-1.5 text-2xs uppercase tracking-[0.12em] text-ash">{REVIEWS[0].name}</div>
-              </div>
-            )}
+            <div className="glass absolute -bottom-6 left-6 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
+              <Image src="/brand/monogramme-blanc.png" alt="" width={40} height={36} className="h-8 w-auto" />
+              <span>
+                <span className="block text-md text-snow">Médéric Souccar</span>
+                <span className="block text-2xs uppercase tracking-[0.16em] text-ash">RE/MAX Vision · Gatineau</span>
+              </span>
+            </div>
           </div>
+        </div>
+
+        {/* Avis Google qui défilent */}
+        <div className="relative">
+          <ReviewTicker reviews={REVIEWS} rating={STATS.googleRating} count={STATS.googleCount} url={STATS.googleUrl} />
         </div>
       </section>
 
@@ -241,15 +207,41 @@ export default async function HomePage() {
         <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
           {[...AREAS, ...AREAS].map((a, i) => (
             <span key={i} className="flex items-center gap-12 font-serif text-3xl italic text-white/25">
-              {a} <span className="h-1.5 w-1.5 rounded-full bg-gold/60" />
+              {a} <span className="h-1.5 w-1.5 rounded-full bg-crimson-bright/70" />
             </span>
           ))}
         </div>
       </div>
 
+      {/* ═════════════ INSCRIPTIONS ═════════════ */}
+      {LISTINGS.length > 0 && (
+        <section id="inscriptions" className="relative py-24 md:py-32">
+          <div aria-hidden className="pointer-events-none absolute right-0 top-20 h-[480px] w-[480px] rounded-full bg-navy-bright/[0.08] blur-[140px]" />
+          <div className={`${wrap} relative`}>
+            <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <div className="eyebrow mb-5">Mes inscriptions</div>
+                <h2 className="font-serif text-[clamp(38px,5vw,72px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow">
+                  Sur le marché
+                  <br />
+                  <em className="font-light italic text-ash">en ce moment.</em>
+                </h2>
+              </div>
+              <p className="text-lg leading-[1.8] text-fog lg:pb-3">
+                À vendre ou à louer, de Papineauville à Aylmer. Une propriété vous intéresse&nbsp;? Cliquez
+                dessus&nbsp;: votre demande de visite est prête en une seconde.
+              </p>
+            </Reveal>
+            <Reveal>
+              <ListingsGrid listings={LISTINGS} />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* ═════════════ VENTES RÉELLES ═════════════ */}
       {showSales && (
-        <section id="ventes" className="py-24 md:py-32">
+        <section id="ventes" className="relative border-y border-white/10 bg-[linear-gradient(180deg,#070d1f_0%,#05070c_100%)] py-24 md:py-32">
           <div className={wrap}>
             <Reveal className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
@@ -262,13 +254,13 @@ export default async function HomePage() {
               </div>
               <div className="lg:pb-3">
                 <p className="text-lg leading-[1.8] text-fog">
-                  Une sélection de transactions conclues, chacune avec son prix réel. L&apos;adresse exacte
-                  reste confidentielle, par respect pour mes clients.
+                  Une sélection de transactions conclues, chacune avec son prix réel. Vendues pour mes
+                  vendeurs, achetées pour mes acheteurs.
                 </p>
                 {stats.saleToListPct != null && (
                   <p className="mt-4 text-md text-snow">
                     En moyenne, mes vendeurs obtiennent{' '}
-                    <span className="text-gold">{stats.saleToListPct.toLocaleString('fr-CA')}&nbsp;%</span> du
+                    <span className="text-crimson-soft">{stats.saleToListPct.toLocaleString('fr-CA')}&nbsp;%</span> du
                     prix demandé.
                   </p>
                 )}
@@ -287,7 +279,7 @@ export default async function HomePage() {
               <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
               <div className="glass absolute -bottom-6 right-6 rounded-2xl px-5 py-4">
                 <div className="font-serif text-2xl text-snow">Médéric Souccar</div>
-                <div className="text-2xs uppercase tracking-[0.16em] text-gold">Courtier immobilier · RE/MAX Vision</div>
+                <div className="text-2xs uppercase tracking-[0.16em] text-crimson-soft">Courtier immobilier · RE/MAX Vision</div>
               </div>
             </div>
           </Reveal>
@@ -307,15 +299,15 @@ export default async function HomePage() {
                 Deux AEC en courtage résidentiel et commercial, une présence forte sur les réseaux sociaux,
                 et un plan concret pour chaque propriété.
               </p>
-              <blockquote className="mb-12 max-w-[580px] border-l-2 border-gold pl-5 font-serif text-2xl italic leading-snug text-snow">
+              <blockquote className="mb-12 max-w-[580px] border-l-2 border-crimson-bright pl-5 font-serif text-2xl italic leading-snug text-snow">
                 « Je ne mets pas votre propriété en vente. Je la mets en marché. »
               </blockquote>
             </Reveal>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {VALUES.map((v, i) => (
                 <Reveal key={v.title} delay={i * 100}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-gold/40">
-                    <v.icon size={20} strokeWidth={1.4} className="mb-4 text-gold" />
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-navy-bright/50">
+                    <v.icon size={20} strokeWidth={1.4} className="mb-4 text-crimson-bright" />
                     <h3 className="mb-2 text-md font-medium text-snow">{v.title}</h3>
                     <p className="text-sm leading-[1.7] text-fog">{v.text}</p>
                   </div>
@@ -336,14 +328,14 @@ export default async function HomePage() {
             </h2>
           </Reveal>
           <div className="relative grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <div aria-hidden className="absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-gold/60 via-white/10 to-transparent lg:block" />
+            <div aria-hidden className="absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-navy-bright/70 via-crimson/50 to-transparent lg:block" />
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 120}>
                 <div className="group relative h-full">
-                  <div className="relative z-10 mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/10 bg-ink font-serif text-3xl italic text-gold transition-colors group-hover:border-gold">
+                  <div className="relative z-10 mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/10 bg-ink font-serif text-3xl italic text-snow transition-colors group-hover:border-crimson-bright group-hover:bg-crimson/20">
                     {s.n}
                   </div>
-                  <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-gold">{s.when}</div>
+                  <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-crimson-soft">{s.when}</div>
                   <h3 className="mb-3 font-serif text-2xl text-snow">{s.title}</h3>
                   <p className="text-md leading-[1.8] text-fog">{s.text}</p>
                 </div>
@@ -369,7 +361,7 @@ export default async function HomePage() {
                   href={STATS.googleUrl ?? undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors hover:border-gold/40"
+                  className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors hover:border-white/25"
                 >
                   <span className="font-serif text-4xl text-snow">{STATS.googleRating.toLocaleString('fr-CA')}</span>
                   <span>
@@ -388,11 +380,11 @@ export default async function HomePage() {
               <div className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6">
                 {REVIEWS.map((r, i) => (
                   <Reveal key={i} delay={(i % 3) * 100} className="break-inside-avoid">
-                    <figure className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-colors hover:border-gold/30">
+                    <figure className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-colors hover:border-navy-bright/40">
                       <Stars n={r.rating} />
                       <blockquote className="mt-5 font-serif text-xl leading-[1.5] text-snow">« {r.text} »</blockquote>
                       <figcaption className="mt-6 flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/15 text-sm text-gold">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-navy to-crimson-deep text-sm text-white">
                           {r.name.charAt(0)}
                         </span>
                         <span>
@@ -407,7 +399,7 @@ export default async function HomePage() {
             ) : (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-gold/40 bg-gold/[0.03]">
+                  <div key={i} className="flex h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-crimson/40 bg-crimson/[0.03]">
                     <Stars />
                     <Todo>REVIEWS</Todo>
                   </div>
@@ -418,34 +410,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ═════════════ PROPRIÉTÉS ═════════════ */}
-      {listings.length > 0 && (
-        <section id="proprietes" className="py-24 md:py-32">
-          <div className={wrap}>
-            <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <div className="eyebrow mb-5">À vendre</div>
-                <h2 className="font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
-                  Mes inscriptions <em className="font-light italic text-ash">du moment.</em>
-                </h2>
-              </div>
-              <a href="/listings" className="btn-ghost shrink-0">
-                Toutes les propriétés <ArrowRight size={13} strokeWidth={1.8} />
-              </a>
-            </Reveal>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {listings.map((l, i) => (
-                <Reveal key={l.id} delay={i * 120}>
-                  <ListingCard listing={l} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ═════════════ FAQ ═════════════ */}
-      <section id="faq" className={`py-24 md:py-32 ${listings.length > 0 ? 'border-t border-white/10' : ''}`}>
+      <section id="faq" className="py-24 md:py-32">
         <div className={`${wrap} grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
           <Reveal>
             <div className="eyebrow mb-5">FAQ</div>
@@ -464,14 +430,14 @@ export default async function HomePage() {
 
       {/* ═════════════ CONTACT ═════════════ */}
       <section id="contact" className="grain relative overflow-hidden border-t border-white/10 py-24 md:py-32">
-        <div aria-hidden className="pointer-events-none absolute -bottom-60 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gold/[0.10] blur-[150px]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-60 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-navy-bright/[0.14] blur-[150px]" />
         <div className={`${wrap} relative grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20`}>
           <Reveal>
             <div className="eyebrow mb-5">Me contacter</div>
             <h2 className="mb-7 font-serif text-[clamp(42px,5.4vw,80px)] font-normal leading-[1] tracking-[-0.01em] text-snow">
               Prêt à passer
               <br />
-              <em className="text-gold-grad pr-2 font-light italic">à l&apos;action&nbsp;?</em>
+              <em className="text-brand-grad pr-3 font-light italic">à l&apos;action&nbsp;?</em>
             </h2>
             <p className="mb-10 max-w-[460px] text-lg leading-[1.85] text-fog">
               Vendre, acheter ou simplement connaître la valeur de votre propriété&nbsp;: je réponds
@@ -485,8 +451,8 @@ export default async function HomePage() {
               ].map((c) => {
                 const inner = (
                   <>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors group-hover:border-gold group-hover:bg-gold/10">
-                      <c.icon size={17} strokeWidth={1.5} className="text-gold" />
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-colors group-hover:border-crimson-bright group-hover:bg-crimson/15">
+                      <c.icon size={17} strokeWidth={1.5} className="text-crimson-bright" />
                     </span>
                     <span>
                       <span className="block text-2xs uppercase tracking-[0.14em] text-ash">{c.label}</span>

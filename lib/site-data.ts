@@ -34,8 +34,20 @@ export interface Sale {
   date: string
   /** Médéric représentait le vendeur ou l'acheteur */
   side: SaleSide
-  /** Chemin d'une photo dans /public/photos/ventes/, ou null */
+  /** Visuel « Vendu / Acheté » publié sur les réseaux (dans /public/ventes/), ou null */
   photo: string | null
+}
+
+export interface Listing {
+  address: string
+  city: string
+  type: string
+  /** Prix demandé, ou loyer mensuel si `rent` */
+  price: number
+  rent: boolean
+  beds: number
+  baths: number
+  photo: string
 }
 
 export interface Review {
@@ -64,12 +76,12 @@ export const STATS = {
   socialViewsPeriod: 'en 90 jours' as string | null,
   /** Nombre d'AEC (formation) */
   aec: 2 as number | null,
-  /** Note Google, ex. 4.7 */
-  googleRating: null as number | null,
+  /** Note Google (fiche Google Maps, 11 déc. 2026) */
+  googleRating: 4.6 as number | null,
   /** Nombre d'avis Google */
-  googleCount: null as number | null,
+  googleCount: 30 as number | null,
   /** Lien vers la fiche Google (avis) */
-  googleUrl: null as string | null,
+  googleUrl: 'https://maps.google.com/?cid=7974790384616846918' as string | null,
 }
 
 /** Transactions réelles, de la plus récente à la plus ancienne. */
@@ -77,24 +89,68 @@ export const STATS = {
 // et promesses d'achat acceptées (Drive › Clients vendeur / Clients acheteur).
 // Date = date d'acceptation. Adresses masquées par défaut (OACIQ) : seule la rue est affichée.
 export const SALES: Sale[] = [
-  { area: 'Rue Jeannine-Grégoire-Ross', city: 'Gatineau', address: null, type: 'Maison', price: 427000, listPrice: null, daysOnMarket: null, date: '2026-10-09', side: 'acheteur', photo: null },
-  { area: 'Rue du Coteau', city: 'Gatineau', address: null, type: 'Condo', price: 206500, listPrice: null, daysOnMarket: null, date: '2026-09-07', side: 'vendeur', photo: null },
-  { area: 'Rue des Boulonnais', city: 'Gatineau', address: null, type: 'Maison', price: 449900, listPrice: null, daysOnMarket: null, date: '2026-08-17', side: 'vendeur', photo: null },
-  { area: 'Rue R.-H.-Lalonde', city: 'Gatineau', address: null, type: 'Maison', price: 420000, listPrice: null, daysOnMarket: null, date: '2026-07-09', side: 'acheteur', photo: null },
-  { area: "Chemin de l'Émeraude", city: 'Val-des-Monts', address: null, type: 'Maison', price: 670000, listPrice: null, daysOnMarket: null, date: '2026-06-15', side: 'vendeur', photo: null },
-  { area: 'Rue Martin', city: 'Gatineau', address: null, type: 'Maison', price: 536500, listPrice: null, daysOnMarket: null, date: '2026-04-23', side: 'acheteur', photo: null },
-  { area: 'Rue de Chalifoux', city: 'Gatineau', address: null, type: 'Maison', price: 468000, listPrice: null, daysOnMarket: null, date: '2026-03-06', side: 'vendeur', photo: null },
-  { area: 'Rue Pearson', city: 'Aylmer', address: null, type: 'Condo', price: 206000, listPrice: null, daysOnMarket: null, date: '2026-02-27', side: 'vendeur', photo: null },
-  { area: 'Rue de Laterrière', city: 'Gatineau', address: null, type: 'Condo', price: 192000, listPrice: null, daysOnMarket: null, date: '2026-01-17', side: 'acheteur', photo: null },
-  { area: 'Rue Jules-Verne', city: 'Gatineau', address: null, type: 'Résidentiel', price: 435000, listPrice: null, daysOnMarket: null, date: '2025-12-19', side: 'acheteur', photo: null },
-  { area: 'Rue de Fénelon', city: 'Gatineau', address: null, type: 'Résidentiel', price: 310000, listPrice: null, daysOnMarket: null, date: '2025-11-23', side: 'acheteur', photo: null },
+  { area: 'Rue Jeannine-Grégoire-Ross', city: 'Gatineau', address: null, type: 'Maison', price: 427000, listPrice: null, daysOnMarket: null, date: '2026-10-09', side: 'acheteur', photo: '/ventes/639-jgr.jpg' },
+  { area: 'Rue du Coteau', city: 'Gatineau', address: null, type: 'Condo', price: 206500, listPrice: null, daysOnMarket: null, date: '2026-09-07', side: 'vendeur', photo: '/ventes/3-67-coteau.jpg' },
+  { area: 'Rue des Boulonnais', city: 'Gatineau', address: null, type: 'Maison', price: 449900, listPrice: null, daysOnMarket: null, date: '2026-08-17', side: 'vendeur', photo: '/ventes/19-boulonnais.jpg' },
+  { area: 'Rue R.-H.-Lalonde', city: 'Gatineau', address: null, type: 'Maison', price: 420000, listPrice: null, daysOnMarket: null, date: '2026-07-09', side: 'acheteur', photo: '/ventes/660-rh-lalonde.jpg' },
+  { area: "Chemin de l'Émeraude", city: 'Val-des-Monts', address: null, type: 'Maison', price: 670000, listPrice: null, daysOnMarket: null, date: '2026-06-15', side: 'vendeur', photo: '/ventes/65-emeraude.jpg' },
+  { area: 'Rue Martin', city: 'Gatineau', address: null, type: 'Maison', price: 536500, listPrice: null, daysOnMarket: null, date: '2026-04-23', side: 'acheteur', photo: '/ventes/416-martin.jpg' },
+  { area: 'Rue de Chalifoux', city: 'Gatineau', address: null, type: 'Maison', price: 468000, listPrice: null, daysOnMarket: null, date: '2026-03-06', side: 'vendeur', photo: '/ventes/240-chalifoux.jpg' },
+  { area: 'Rue Pearson', city: 'Aylmer', address: null, type: 'Condo', price: 206000, listPrice: null, daysOnMarket: null, date: '2026-02-27', side: 'vendeur', photo: '/ventes/301-75-pearson.jpg' },
+  { area: 'Rue de Laterrière', city: 'Gatineau', address: null, type: 'Condo', price: 192000, listPrice: null, daysOnMarket: null, date: '2026-01-17', side: 'acheteur', photo: '/ventes/3-16-laterriere.jpg' },
+  { area: 'Rue Jules-Verne', city: 'Gatineau', address: null, type: 'Résidentiel', price: 435000, listPrice: null, daysOnMarket: null, date: '2025-12-19', side: 'acheteur', photo: '/ventes/143-jules-verne.jpg' },
+  { area: 'Rue de Fénelon', city: 'Gatineau', address: null, type: 'Résidentiel', price: 310000, listPrice: null, daysOnMarket: null, date: '2025-11-23', side: 'acheteur', photo: '/ventes/23-fenelon.jpg' },
   { area: 'Rue Jeannine-Grégoire-Ross', city: 'Gatineau', address: null, type: 'Résidentiel', price: 495000, listPrice: null, daysOnMarket: null, date: '2025-07-04', side: 'acheteur', photo: null },
   { area: 'Rue Traversy', city: 'Gatineau', address: null, type: 'Résidentiel', price: 355000, listPrice: null, daysOnMarket: null, date: '2025-06-27', side: 'acheteur', photo: null },
   { area: 'Rue de Fronsac', city: 'Aylmer', address: null, type: 'Résidentiel', price: 744900, listPrice: null, daysOnMarket: null, date: '2025-05-21', side: 'acheteur', photo: null },
 ]
 
-/** Vrais avis de clients (copiés de Google, avec leur accord). */
-export const REVIEWS: Review[] = []
+/** Vrais avis Google, mot pour mot (fiche Google Maps, 11 déc. 2026). Prénom + initiale seulement. */
+export const REVIEWS: Review[] = [
+  {
+    name: 'Noémie B.',
+    context: 'Achat d’une maison',
+    rating: 5,
+    text: 'Merci énormément à Médéric pour son travail. Une personne a l’écoute de nos besoins, très avenant et il répond très rapidement. Merci énormément Médéric sans toi nous aurions jamais eu cette belle maison. Je recommande Médéric à tous le monde.',
+  },
+  {
+    name: 'Nick R.',
+    context: 'Vente',
+    rating: 5,
+    text: "Un service exceptionnel ! Mederic a été à l'écoute, professionnel et d'une efficacité remarquable du début à la fin. Vente rapide et sans stress. Je recommande 👍🏽",
+  },
+  {
+    name: 'Firas H.',
+    context: 'Financement hypothécaire',
+    rating: 5,
+    text: 'J’ai eu le plaisir de collaborer avec Médéric sur plusieurs transactions dans le cadre de mon travail en financement hypothécaire. C’est toujours super facile de travailler avec lui : il est disponible, rapide dans ses suivis et on voit qu’il est vraiment impliqué dans les dossiers de ses clients. Il fait toujours le nécessaire pour que la transaction avance bien et que tout le monde soit sur la même longueur d’onde. Toujours un plaisir de travailler avec lui, je le recommande sans hésiter! À la prochaine transaction!',
+  },
+  {
+    name: 'Nasser K.',
+    context: null,
+    rating: 5,
+    text: "Médéric est un super courtier immobilier. C'est un agent immobilier adorable, très disponible et d'une grande efficacité. Merci pour votre accompagnement !!!",
+  },
+  {
+    name: 'Maher G.',
+    context: null,
+    rating: 5,
+    text: 'The best there is! I recommend him to everyone',
+  },
+]
+
+/** Inscriptions en cours (source : remaxvision.ca, page de Médéric, 11 déc. 2026). */
+export const LISTINGS: Listing[] = [
+  { address: '68, rue de Bourdon', city: 'Gatineau', type: 'Maison à étages', price: 897777, rent: false, beds: 7, baths: 3, photo: '/inscriptions/68-bourdon.jpg' },
+  { address: '253, rue Laval', city: 'Papineauville', type: 'Maison de plain-pied', price: 179000, rent: false, beds: 3, baths: 1, photo: '/inscriptions/253-laval.jpg' },
+  { address: '303-88, rue Front', city: 'Aylmer', type: 'Condo', price: 169900, rent: false, beds: 2, baths: 1, photo: '/inscriptions/303-88-front.jpg' },
+  { address: '126, rue Laflamme', city: 'Gatineau', type: 'Appartement', price: 1875, rent: true, beds: 3, baths: 1, photo: '/inscriptions/126-laflamme.jpg' },
+  { address: '203-81, rue Pearson', city: 'Aylmer', type: 'Appartement', price: 1800, rent: true, beds: 2, baths: 1, photo: '/inscriptions/203-81-pearson.jpg' },
+  { address: '1-11, rue Charlevoix', city: 'Hull', type: 'Appartement', price: 1625, rent: true, beds: 3, baths: 1, photo: '/inscriptions/1-11-charlevoix.jpg' },
+]
+
+/** Photos qui défilent en fond du haut de page (propriétés mises en marché par Médéric). */
+export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 
 /** Portrait professionnel, ex. '/photos/mederic.jpg' (fichier dans /public). */
 export const PORTRAIT: string | null = '/photos/mederic.jpg'

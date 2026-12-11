@@ -18,20 +18,30 @@ const config: Config = {
         border: '#e4e4e0',
         bg: '#f9f9f7',
         surface: '#f1f0ec',
-        // Palette sombre (site public) — noir, blanc, touches de gris
-        ink: '#0d0d0c',
-        ink2: '#141413',
-        ink3: '#1b1b1a',
-        line: '#2a2a28',
-        snow: '#f4f4f1',
-        fog: '#b8b8b2',
-        ash: '#8b8b85',
+        // Palette sombre (site public) — noir bleuté
+        ink: '#05070c',
+        ink2: '#0a0e18',
+        ink3: '#101626',
+        line: '#1c2438',
+        snow: '#f3f5fa',
+        fog: '#b6bdcc',
+        ash: '#8189a0',
         accent: '#d6d6d0',
         'accent-soft': '#1e1e1d',
-        // Accent or (site public)
-        gold: '#d4b47a',
-        'gold-deep': '#a8874f',
-        'gold-pale': '#efe2c4',
+        // Couleurs RE/MAX, version sombre : bleu marin + rouge foncé
+        navy: {
+          DEFAULT: '#123070',
+          deep: '#0a1a3e',
+          night: '#070f24',
+          bright: '#3b6cf0',
+          soft: '#a9c0f5',
+        },
+        crimson: {
+          DEFAULT: '#b3121f',
+          deep: '#7d0b15',
+          bright: '#e5303e',
+          soft: '#f4a3aa',
+        },
       },
       spacing: {
         13: '3.25rem',
@@ -69,6 +79,15 @@ const config: Config = {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
+        kenburns: {
+          from: { transform: 'scale(1.04) translate3d(0,0,0)' },
+          to: { transform: 'scale(1.16) translate3d(-2%,-1.5%,0)' },
+        },
+        'hero-fade': {
+          '0%': { opacity: '0' },
+          '4%, 25%': { opacity: '1' },
+          '29%, 100%': { opacity: '0' },
+        },
         glow: {
           '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
           '50%': { opacity: '0.85', transform: 'scale(1.08)' },
@@ -81,6 +100,9 @@ const config: Config = {
         float: 'float 7s ease-in-out infinite',
         'float-slow': 'float 9s ease-in-out infinite',
         marquee: 'marquee 40s linear infinite',
+        'marquee-slow': 'marquee 90s linear infinite',
+        kenburns: 'kenburns 24s ease-in-out infinite alternate',
+        'hero-fade': 'hero-fade 24s linear infinite',
         glow: 'glow 8s ease-in-out infinite',
       },
     },

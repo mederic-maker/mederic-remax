@@ -1,15 +1,16 @@
 'use client'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Phone } from 'lucide-react'
 
-const LINKS = [
+const LINKS: { label: string; anchor?: string; href?: string }[] = [
+  { label: 'Inscriptions', anchor: 'inscriptions' },
   { label: 'Résultats', anchor: 'ventes' },
   { label: 'Qui suis-je', anchor: 'about' },
   { label: 'Méthode', anchor: 'methode' },
   { label: 'Avis', anchor: 'avis' },
-  { label: 'Propriétés', href: '/listings' },
 ]
 
 export default function Nav() {
@@ -44,21 +45,19 @@ export default function Nav() {
           : 'bg-ink/0 border-transparent'
       }`}
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 py-[18px] flex items-center justify-between">
-        <Link href="/" className="flex items-baseline gap-2.5 group" aria-label="Accueil">
-          <span className="flex h-9 w-9 items-center justify-center self-center rounded-full border border-gold/50 font-serif text-md italic text-gold transition-colors group-hover:bg-gold group-hover:text-ink">
-            MS
-          </span>
-          <span className="font-serif text-xl font-medium text-snow tracking-[0.02em]">
-            Médéric Souccar
-          </span>
-          <span className="hidden sm:block text-2xs uppercase tracking-[0.16em] text-ash group-hover:text-snow transition-colors">
-            RE/MAX Vision
+      <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 h-[76px] flex items-center justify-between">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Médéric Souccar, accueil">
+          <Image src="/brand/monogramme-blanc.png" alt="" width={44} height={40} priority className="h-9 w-auto transition-transform duration-500 group-hover:scale-105" />
+          <span className="flex flex-col leading-none">
+            <span className="font-serif text-[17px] font-medium uppercase tracking-[0.16em] text-snow sm:text-[19px] sm:tracking-[0.18em]">Médéric Souccar</span>
+            <span className="mt-1 hidden text-[9px] uppercase tracking-[0.28em] text-ash transition-colors group-hover:text-snow sm:block">
+              Courtier immobilier · RE/MAX Vision
+            </span>
           </span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-7">
           {LINKS.map((l) =>
             l.href ? (
               <Link
@@ -82,9 +81,9 @@ export default function Nav() {
           )}
           <a
             href="tel:+18197439192"
-            className="hidden lg:flex items-center gap-2 text-xs tracking-[0.06em] text-fog hover:text-gold transition-colors"
+            className="hidden xl:flex items-center gap-2 text-xs tracking-[0.06em] text-fog hover:text-snow transition-colors"
           >
-            <Phone size={13} strokeWidth={1.8} className="text-gold" />
+            <Phone size={13} strokeWidth={1.8} className="text-crimson-bright" />
             819-743-9192
           </a>
           <button onClick={() => scrollTo('contact')} className="btn-dark !py-2.5 text-[11px]">
@@ -94,7 +93,7 @@ export default function Nav() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 -mr-2 text-snow"
+          className="lg:hidden p-2 -mr-2 text-snow"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={menuOpen}
@@ -105,7 +104,7 @@ export default function Nav() {
 
       {/* Mobile panel */}
       <div
-        className={`md:hidden overflow-hidden bg-ink/95 backdrop-blur-xl border-white/10 transition-[max-height,opacity] duration-300 ease-out ${
+        className={`lg:hidden overflow-hidden bg-ink/95 backdrop-blur-xl border-white/10 transition-[max-height,opacity] duration-300 ease-out ${
           menuOpen ? 'max-h-[520px] opacity-100 border-t' : 'max-h-0 opacity-0'
         }`}
       >
