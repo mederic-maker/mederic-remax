@@ -152,7 +152,7 @@ export default function HomePage() {
                 </div>
                 {latest && (
                   <div className="mt-1 text-xs text-fog">
-                    Dernière : {latest.price.toLocaleString('fr-CA')}&nbsp;$ · {latest.area}
+                    Dernière : {latest.address ?? latest.area}
                   </div>
                 )}
               </div>
@@ -254,7 +254,7 @@ export default function HomePage() {
               </div>
               <div className="lg:pb-3">
                 <p className="text-lg leading-[1.8] text-fog">
-                  Une sélection de transactions conclues, chacune avec son prix réel. Vendues pour mes
+                  Une sélection de transactions conclues, chacune à sa vraie adresse. Vendues pour mes
                   vendeurs, achetées pour mes acheteurs.
                 </p>
                 {stats.saleToListPct != null && (

@@ -3,7 +3,6 @@ import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { Sale, SaleSide } from '@/lib/site-data'
-import { formatNumber } from './BigNumber'
 
 const TABS: { key: 'tous' | SaleSide; label: string }[] = [
   { key: 'tous', label: 'Toutes' },
@@ -37,7 +36,7 @@ function SaleCard({ sale }: { sale: Sale }) {
       </div>
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         <div className="flex flex-col-reverse items-start justify-between gap-2 sm:flex-row sm:gap-3">
-          <div className="font-serif text-[22px] leading-none text-snow sm:text-[30px]">{formatNumber(sale.price, 'money')}</div>
+          <div className="font-serif text-[19px] leading-tight text-snow sm:text-[24px]">{sale.address ?? sale.area}</div>
           <span
             className={`mt-1 shrink-0 rounded-full px-2.5 py-1 text-2xs font-semibold uppercase tracking-[0.14em] text-white ${
               sold ? 'bg-crimson' : 'bg-navy'
@@ -46,8 +45,7 @@ function SaleCard({ sale }: { sale: Sale }) {
             {sold ? 'Vendu' : 'Acheté'}
           </span>
         </div>
-        <div className="mt-2 text-sm text-snow sm:mt-3 sm:text-md">{sale.address ?? sale.area}</div>
-        <div className="mb-4 text-xs text-ash sm:text-sm">
+        <div className="mb-4 mt-2 text-xs text-ash sm:mt-3 sm:text-sm">
           {sale.city} · {sale.type}
         </div>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-1 border-t border-white/10 pt-3 text-2xs text-fog sm:pt-4 sm:text-xs">
