@@ -158,6 +158,18 @@ export const LISTINGS: Listing[] = [
 ]
 
 /** Photos qui défilent en fond du haut de page (propriétés mises en marché par Médéric). */
+/**
+ * Images d'ambiance générées (Higgsfield, 12 déc. 2026). Décor seulement :
+ * ce ne sont pas des propriétés à vendre ni des ventes de Médéric.
+ */
+export const AMBIANCE = {
+  hero: '/ambiance/hero.jpg',
+  heroMobile: '/ambiance/hero-v.jpg',
+  heroVideo: '/ambiance/hero.mp4' as string | null,
+  interior: '/ambiance/interior.jpg',
+  aerial: '/ambiance/aerial.jpg',
+}
+
 export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 
 /** Réseaux sociaux (vérifiés le 12 déc. 2026) */

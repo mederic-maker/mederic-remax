@@ -43,7 +43,7 @@ export default function Footer() {
             <li><Link href="/#inscriptions" className="text-fog hover:text-snow transition-colors link-underline">Inscriptions</Link></li>
             <li><Link href="/#ventes" className="text-fog hover:text-snow transition-colors link-underline">Résultats</Link></li>
             <li><Link href="/#about" className="text-fog hover:text-snow transition-colors link-underline">Qui suis-je</Link></li>
-            <li><Link href="/#avis" className="text-fog hover:text-snow transition-colors link-underline">Avis</Link></li>
+            
             <li><Link href="/#reseaux" className="text-fog hover:text-snow transition-colors link-underline">Réseaux sociaux</Link></li>
             <li><a href={SOCIALS.remax.url} target="_blank" rel="noopener noreferrer" className="text-fog hover:text-snow transition-colors link-underline">Ma fiche RE/MAX Québec</a></li>
             <li><Link href="/#contact" className="text-fog hover:text-snow transition-colors link-underline">Contact</Link></li>

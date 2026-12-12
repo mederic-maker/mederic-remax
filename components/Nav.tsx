@@ -10,7 +10,7 @@ const LINKS: { label: string; anchor?: string; href?: string }[] = [
   { label: 'Résultats', anchor: 'ventes' },
   { label: 'Qui suis-je', anchor: 'about' },
   { label: 'Méthode', anchor: 'methode' },
-  { label: 'Avis', anchor: 'avis' },
+  { label: 'Réseaux', anchor: 'reseaux' },
 ]
 
 export default function Nav() {

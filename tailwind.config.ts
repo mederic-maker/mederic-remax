@@ -75,6 +75,7 @@ const config: Config = {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
+        'slow-zoom': { '0%': { transform: 'scale(1.12)' }, '100%': { transform: 'scale(1)' } },
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -101,6 +102,8 @@ const config: Config = {
         'float-slow': 'float 9s ease-in-out infinite',
         marquee: 'marquee 40s linear infinite',
         'marquee-slow': 'marquee 90s linear infinite',
+        'marquee-slow-reverse': 'marquee 70s linear infinite reverse',
+        'slow-zoom': 'slow-zoom 30s ease-out forwards',
         kenburns: 'kenburns 24s ease-in-out infinite alternate',
         'hero-fade': 'hero-fade 24s linear infinite',
         glow: 'glow 8s ease-in-out infinite',

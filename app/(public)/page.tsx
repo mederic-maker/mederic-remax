@@ -3,14 +3,14 @@ import ContactForm from '@/components/ContactForm'
 import Reveal from '@/components/Reveal'
 import Faq from '@/components/Faq'
 import BigNumber, { type NumberFormat } from '@/components/home/BigNumber'
-import SalesBoard from '@/components/home/SalesBoard'
+import SalesMarquee from '@/components/home/SalesMarquee'
 import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
-import HeroBackdrop from '@/components/home/HeroBackdrop'
+import HeroCinema from '@/components/home/HeroCinema'
 import ListingsGrid from '@/components/home/ListingsGrid'
 import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker, { GoogleG, Stars } from '@/components/home/ReviewTicker'
-import { AREAS, DRAFT, HERO_IMAGES, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
+import { AMBIANCE, AREAS, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
 import { Clock, Handshake, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 
 const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
@@ -82,17 +82,16 @@ export default function HomePage() {
   ]
   const shownTiles = (DRAFT ? tiles : tiles.filter((t) => t.value != null)).slice(0, 4)
   const showSales = SALES.length > 0 || DRAFT
-  const showReviews = REVIEWS.length > 0 || DRAFT
   const googleTile = STATS.googleRating != null
 
   return (
     <>
       {/* ═════════════ HERO ═════════════ */}
       <section className="grain relative -mt-[76px] overflow-hidden pt-[76px]">
-        <HeroBackdrop images={HERO_IMAGES} />
+        <HeroCinema image={AMBIANCE.hero} imageMobile={AMBIANCE.heroMobile} video={AMBIANCE.heroVideo} />
 
-        <div className={`${wrap} relative grid min-h-[calc(100svh-150px)] grid-cols-1 items-center gap-14 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:py-16`}>
-          <div>
+        <div className={`${wrap} relative flex min-h-[calc(100svh-120px)] flex-col justify-center py-14 lg:py-20`}>
+          <div className="max-w-[720px]">
             <div className="pill mb-8 animate-fade-up">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-bright opacity-70" />
@@ -101,7 +100,7 @@ export default function HomePage() {
               Courtier immobilier résidentiel · RE/MAX Vision
             </div>
 
-            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(50px,7vw,104px)] font-normal leading-[0.95] tracking-[-0.02em] text-snow [animation-delay:100ms]">
+            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,8vw,124px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
               Des résultats
               <br />
               qui se <em className="text-brand-grad pr-3 font-light italic">chiffrent.</em>
@@ -109,8 +108,8 @@ export default function HomePage() {
 
             <p className="mb-10 max-w-[540px] animate-fade-up text-lg leading-[1.8] text-fog [animation-delay:200ms]">
               Moi, c&apos;est Médéric. Vendre, acheter ou évaluer à Gatineau&nbsp;: vous traitez avec moi du
-              début à la fin. Une stratégie claire, des conseils francs, une négociation serrée. Et des
-              chiffres réels pour le prouver.
+              début à la fin. Une stratégie claire, une négociation serrée, et des chiffres réels pour le
+              prouver.
             </p>
 
             <div className="max-w-[640px] animate-fade-up [animation-delay:300ms]">
@@ -118,18 +117,25 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Portrait + cartes flottantes */}
-          <div className="relative mx-auto w-full max-w-[440px] animate-fade-in [animation-delay:200ms] lg:max-w-none">
-            <div className="relative rounded-[34px] bg-gradient-to-br from-navy-bright/70 via-white/10 to-crimson/70 p-px shadow-[0_40px_120px_rgba(0,0,0,0.7)]">
-              <Portrait priority className="aspect-[4/5] rounded-[33px] bg-ink2" />
-            </div>
-
+          {/* Cartes flottantes */}
+          <div className="mt-10 hidden gap-3 animate-fade-in [animation-delay:500ms] lg:absolute lg:flex lg:right-10 lg:top-24 lg:mt-0 lg:w-[290px] lg:flex-col">
+            <a href="#about" className="glass flex items-center gap-3 rounded-2xl p-2.5 pr-5 transition-colors hover:border-white/25 lg:animate-float">
+              {PORTRAIT && (
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+                  <Image src={PORTRAIT} alt="" fill sizes="48px" className="object-cover object-top" />
+                </span>
+              )}
+              <span>
+                <span className="block text-md text-snow">Médéric Souccar</span>
+                <span className="block text-2xs uppercase tracking-[0.16em] text-ash">RE/MAX Vision · Gatineau</span>
+              </span>
+            </a>
             {googleTile && (
               <a
                 href={STATS.googleUrl ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass absolute -left-4 top-10 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:border-white/25 sm:-left-12"
+                className="glass flex items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:border-white/25 lg:animate-float-slow"
               >
                 <GoogleG size={26} />
                 <span>
@@ -141,9 +147,8 @@ export default function HomePage() {
                 </span>
               </a>
             )}
-
             {stats.volume != null && (
-              <div className="glass absolute -right-3 bottom-24 animate-float-slow rounded-2xl px-5 py-4 sm:-right-10">
+              <div className="glass rounded-2xl px-5 py-4 lg:animate-float">
                 <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-crimson-soft">
                   {STATS.volumeYear ? `Ventes ${STATS.volumeYear}` : 'Volume conclu'}
                 </div>
@@ -151,21 +156,9 @@ export default function HomePage() {
                   {(stats.volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
                   {STATS.volume != null ? '+' : ''}
                 </div>
-                {latest && (
-                  <div className="mt-1 text-xs text-fog">
-                    Dernière : {latest.address ?? latest.area}
-                  </div>
-                )}
+                {latest && <div className="mt-1 text-xs text-fog">Dernière : {latest.address ?? latest.area}</div>}
               </div>
             )}
-
-            <div className="glass absolute -bottom-6 left-6 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex">
-              <Image src="/brand/monogramme-blanc.png" alt="" width={40} height={36} className="h-8 w-auto" />
-              <span>
-                <span className="block text-md text-snow">Médéric Souccar</span>
-                <span className="block text-2xs uppercase tracking-[0.16em] text-ash">RE/MAX Vision · Gatineau</span>
-              </span>
-            </div>
           </div>
         </div>
 
@@ -216,7 +209,7 @@ export default function HomePage() {
 
       {/* ═════════════ INSCRIPTIONS ═════════════ */}
       {LISTINGS.length > 0 && (
-        <section id="inscriptions" className="relative py-24 md:py-32">
+        <section id="inscriptions" className="relative py-20 md:py-28">
           <div aria-hidden className="pointer-events-none absolute right-0 top-20 h-[480px] w-[480px] rounded-full bg-navy-bright/[0.08] blur-[140px]" />
           <div className={`${wrap} relative`}>
             <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
@@ -239,41 +232,64 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ═════════════ VENTES RÉELLES ═════════════ */}
+      {/* ═════════════ RÉSULTATS ═════════════ */}
       {showSales && (
-        <section id="ventes" className="relative border-y border-white/10 bg-[linear-gradient(180deg,#070d1f_0%,#05070c_100%)] py-24 md:py-32">
+        <section id="ventes" className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#070d1f_0%,#05070c_100%)] py-20 md:py-28">
           <div className={wrap}>
-            <Reveal className="mb-14 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
                 <div className="eyebrow mb-5">Résultats</div>
                 <h2 className="font-serif text-[clamp(38px,5vw,72px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow">
-                  Les vrais chiffres.
+                  Vendues. Achetées.
                   <br />
-                  <em className="font-light italic text-ash">Pas des promesses.</em>
+                  <em className="text-brand-grad pr-3 font-light italic">Conclues.</em>
                 </h2>
               </div>
-              <div className="lg:pb-3">
-                <p className="text-lg leading-[1.8] text-fog">
-                  Une sélection de transactions conclues, chacune à sa vraie adresse. Vendues pour mes
-                  vendeurs, achetées pour mes acheteurs.
-                </p>
-                {stats.saleToListPct != null && (
-                  <p className="mt-4 text-md text-snow">
-                    En moyenne, mes vendeurs obtiennent{' '}
-                    <span className="text-crimson-soft">{stats.saleToListPct.toLocaleString('fr-CA')}&nbsp;%</span> du
-                    prix demandé.
-                  </p>
-                )}
-              </div>
+              <p className="text-lg leading-[1.8] text-fog lg:pb-3">
+                {stats.transactions ?? SALES.length} transactions récentes, de Gatineau à Val-des-Monts, pour mes vendeurs
+                comme pour mes acheteurs.
+              </p>
             </Reveal>
-            <SalesBoard sales={SALES} draft={DRAFT} />
           </div>
+          <Reveal>
+            <SalesMarquee sales={SALES} />
+          </Reveal>
         </section>
       )}
 
+      {/* ═════════════ INTERLUDE + MÉTHODE ═════════════ */}
+      <section id="methode" className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src={AMBIANCE.interior} alt="" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,12,0.95)_0%,rgba(5,7,12,0.55)_35%,rgba(5,7,12,0.6)_65%,rgba(5,7,12,0.97)_100%)]" />
+        </div>
+        <div className={`${wrap} relative py-28 md:py-40`}>
+          <Reveal className="mx-auto max-w-[980px] text-center">
+            <div className="eyebrow mb-6 justify-center">La méthode</div>
+            <blockquote className="font-serif text-[clamp(38px,5.6vw,84px)] font-light leading-[1.02] tracking-[-0.01em] text-snow">
+              Je ne mets pas votre propriété en vente.{' '}
+              <em className="text-brand-grad pr-2 italic">Je la mets en marché.</em>
+            </blockquote>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+            {STEPS.map((st, i) => (
+              <Reveal key={st.n} delay={i * 110}>
+                <div className="glass group h-full rounded-2xl p-5 transition-colors hover:border-crimson-bright/60 sm:p-6">
+                  <div className="mb-4 flex items-baseline justify-between gap-3">
+                    <span className="font-serif text-3xl italic text-crimson-soft">{st.n}</span>
+                    <span className="text-right text-[10px] uppercase tracking-[0.14em] text-ash">{st.when}</span>
+                  </div>
+                  <h3 className="mb-2 font-serif text-2xl text-snow">{st.title}</h3>
+                  <p className="text-sm leading-[1.7] text-fog">{st.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ═════════════ QUI SUIS-JE ═════════════ */}
-      <section id="about" className="relative overflow-hidden border-y border-white/10 bg-ink2/40 py-24 md:py-32">
+      <section id="about" className="relative overflow-hidden border-y border-white/10 bg-ink2/40 py-20 md:py-28">
         <div className={`${wrap} grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
           <Reveal>
             <div className="relative">
@@ -296,13 +312,10 @@ export default function HomePage() {
                 résidentielle avant de devenir courtier chez RE/MAX Vision. Je connais les acheteurs
                 d&apos;ici&nbsp;: ce qu&apos;ils cherchent et comment ils financent leur achat.
               </p>
-              <p className="mb-8 max-w-[580px] text-lg leading-[1.85] text-fog">
+              <p className="mb-10 max-w-[580px] text-lg leading-[1.85] text-fog">
                 Deux AEC en courtage résidentiel et commercial, une présence forte sur les réseaux sociaux,
                 et un plan concret pour chaque propriété.
               </p>
-              <blockquote className="mb-12 max-w-[580px] border-l-2 border-crimson-bright pl-5 font-serif text-2xl italic leading-snug text-snow">
-                « Je ne mets pas votre propriété en vente. Je la mets en marché. »
-              </blockquote>
             </Reveal>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {VALUES.map((v, i) => (
@@ -318,101 +331,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ═════════════ MÉTHODE ═════════════ */}
-      <section id="methode" className="py-24 md:py-32">
-        <div className={wrap}>
-          <Reveal>
-            <div className="eyebrow mb-5">La méthode</div>
-            <h2 className="mb-16 max-w-[720px] font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
-              Quatre phases. <em className="font-light italic text-ash">Zéro improvisation.</em>
-            </h2>
-          </Reveal>
-          <div className="relative grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <div aria-hidden className="absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-navy-bright/70 via-crimson/50 to-transparent lg:block" />
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 120}>
-                <div className="group relative h-full">
-                  <div className="relative z-10 mb-6 flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/10 bg-ink font-serif text-3xl italic text-snow transition-colors group-hover:border-crimson-bright group-hover:bg-crimson/20">
-                    {s.n}
-                  </div>
-                  <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-crimson-soft">{s.when}</div>
-                  <h3 className="mb-3 font-serif text-2xl text-snow">{s.title}</h3>
-                  <p className="text-md leading-[1.8] text-fog">{s.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═════════════ TÉMOIGNAGES ═════════════ */}
-      {showReviews && (
-        <section id="avis" className="border-y border-white/10 bg-ink2/40 py-24 md:py-32">
-          <div className={wrap}>
-            <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-8">
-              <div>
-                <div className="eyebrow mb-5">Témoignages</div>
-                <h2 className="font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
-                  Ce que mes clients <em className="font-light italic text-ash">en disent.</em>
-                </h2>
-              </div>
-              {STATS.googleRating != null ? (
-                <a
-                  href={STATS.googleUrl ?? undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors hover:border-white/25"
-                >
-                  <span className="font-serif text-4xl text-snow">{STATS.googleRating.toLocaleString('fr-CA')}</span>
-                  <span>
-                    <Stars n={STATS.googleRating} />
-                    <span className="mt-1 block text-xs text-ash">
-                      {STATS.googleCount ? `${STATS.googleCount} avis Google` : 'Avis Google'} →
-                    </span>
-                  </span>
-                </a>
-              ) : (
-                <Todo>note Google</Todo>
-              )}
-            </Reveal>
-
-            {REVIEWS.length > 0 ? (
-              <div className="columns-1 gap-6 md:columns-2 lg:columns-3 [&>*]:mb-6">
-                {REVIEWS.map((r, i) => (
-                  <Reveal key={i} delay={(i % 3) * 100} className="break-inside-avoid">
-                    <figure className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-colors hover:border-navy-bright/40">
-                      <Stars n={r.rating} />
-                      <blockquote className="mt-5 font-serif text-xl leading-[1.5] text-snow">« {r.text} »</blockquote>
-                      <figcaption className="mt-6 flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-navy to-crimson-deep text-sm text-white">
-                          {r.name.charAt(0)}
-                        </span>
-                        <span>
-                          <span className="block text-md text-snow">{r.name}</span>
-                          {r.context && <span className="block text-xs text-ash">{r.context}</span>}
-                        </span>
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-crimson/40 bg-crimson/[0.03]">
-                    <Stars />
-                    <Todo>REVIEWS</Todo>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
       {/* ═════════════ RÉSEAUX SOCIAUX ═════════════ */}
-      <section id="reseaux" className="relative overflow-hidden py-24 md:py-32">
+      <section id="reseaux" className="relative overflow-hidden py-20 md:py-28">
         <div aria-hidden className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-crimson/[0.08] blur-[150px]" />
         <div className={`${wrap} relative`}>
           <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
@@ -439,28 +359,12 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-
-      {/* ═════════════ FAQ ═════════════ */}
-      <section id="faq" className="py-24 md:py-32">
-        <div className={`${wrap} grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]`}>
-          <Reveal>
-            <div className="eyebrow mb-5">FAQ</div>
-            <h2 className="mb-5 font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
-              Questions <em className="font-light italic text-ash">fréquentes.</em>
-            </h2>
-            <p className="max-w-[360px] text-md leading-[1.85] text-fog">
-              Pas trouvé votre réponse&nbsp;? Appelez-moi ou écrivez-moi, sans engagement.
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <Faq />
-          </Reveal>
-        </div>
-      </section>
-
       {/* ═════════════ CONTACT ═════════════ */}
       <section id="contact" className="grain relative overflow-hidden border-t border-white/10 py-24 md:py-32">
-        <div aria-hidden className="pointer-events-none absolute -bottom-60 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-navy-bright/[0.14] blur-[150px]" />
+        <div aria-hidden className="absolute inset-0">
+          <Image src={AMBIANCE.aerial} alt="" fill sizes="100vw" className="object-cover opacity-40" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,rgba(5,7,12,0.7)_40%,rgba(7,15,36,0.85)_100%)]" />
+        </div>
         <div className={`${wrap} relative grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20`}>
           <Reveal>
             <div className="eyebrow mb-5">Me contacter</div>
@@ -508,6 +412,20 @@ export default function HomePage() {
             <div className="glass rounded-3xl p-6 sm:p-9">
               <ContactForm />
             </div>
+          </Reveal>
+        </div>
+      </section>
+      {/* ═════════════ FAQ ═════════════ */}
+      <section id="faq" className="border-t border-white/10 py-20 md:py-24">
+        <div className={`${wrap} grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr]`}>
+          <Reveal>
+            <div className="eyebrow mb-5">FAQ</div>
+            <h2 className="font-serif text-[clamp(30px,3.4vw,46px)] font-normal leading-[1.08] text-snow">
+              Questions <em className="font-light italic text-ash">fréquentes.</em>
+            </h2>
+          </Reveal>
+          <Reveal delay={120}>
+            <Faq />
           </Reveal>
         </div>
       </section>
