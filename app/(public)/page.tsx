@@ -10,7 +10,7 @@ import HeroCinema from '@/components/home/HeroCinema'
 import ListingsGrid from '@/components/home/ListingsGrid'
 import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker, { GoogleG, Stars } from '@/components/home/ReviewTicker'
-import { AMBIANCE, AREAS, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
+import { AMBIANCE, AREAS, HERO_PERSON, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
 import { Clock, Handshake, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 
 const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
@@ -90,8 +90,23 @@ export default function HomePage() {
       <section className="grain relative -mt-[76px] overflow-hidden pt-[76px]">
         <HeroCinema image={AMBIANCE.hero} imageMobile={AMBIANCE.heroMobile} video={AMBIANCE.heroVideo} />
 
+        {/* Médéric dans le décor (ordinateur) */}
+        {HERO_PERSON && (
+          <div aria-hidden className="pointer-events-none absolute bottom-0 left-[45%] hidden h-[min(86%,880px)] w-[min(36vw,700px)] animate-fade-in lg:block">
+            <div className="absolute bottom-[6%] left-1/2 h-[65%] w-[70%] -translate-x-1/2 rounded-full bg-ink/50 blur-[90px]" />
+            <Image
+              src={HERO_PERSON}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 1px"
+              className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_99%)] [filter:drop-shadow(0_30px_60px_rgba(0,0,0,0.55))]"
+            />
+          </div>
+        )}
+
         <div className={`${wrap} relative flex min-h-[calc(100svh-120px)] flex-col justify-center py-14 lg:py-20`}>
-          <div className="max-w-[720px]">
+          <div className="relative z-10 max-w-[720px] lg:max-w-[46%]">
             <div className="pill mb-8 animate-fade-up">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-bright opacity-70" />
@@ -100,7 +115,7 @@ export default function HomePage() {
               Courtier immobilier résidentiel · RE/MAX Vision
             </div>
 
-            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,8vw,124px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
+            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,7vw,112px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
               Des résultats
               <br />
               qui se <em className="text-brand-grad pr-3 font-light italic">chiffrent.</em>
@@ -112,24 +127,25 @@ export default function HomePage() {
               prouver.
             </p>
 
+            {HERO_PERSON && (
+              <div className="relative -mx-6 -mt-4 mb-2 h-[460px] sm:h-[560px] lg:hidden">
+                <Image
+                  src={HERO_PERSON}
+                  alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
+                  fill
+                  sizes="100vw"
+                  className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]"
+                />
+              </div>
+            )}
+
             <div className="max-w-[640px] animate-fade-up [animation-delay:300ms]">
               <IntentPicker />
             </div>
           </div>
 
           {/* Cartes flottantes */}
-          <div className="mt-10 hidden gap-3 animate-fade-in [animation-delay:500ms] lg:absolute lg:flex lg:right-10 lg:top-24 lg:mt-0 lg:w-[290px] lg:flex-col">
-            <a href="#about" className="glass flex items-center gap-3 rounded-2xl p-2.5 pr-5 transition-colors hover:border-white/25 lg:animate-float">
-              {PORTRAIT && (
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
-                  <Image src={PORTRAIT} alt="" fill sizes="48px" className="object-cover object-top" />
-                </span>
-              )}
-              <span>
-                <span className="block text-md text-snow">Médéric Souccar</span>
-                <span className="block text-2xs uppercase tracking-[0.16em] text-ash">RE/MAX Vision · Gatineau</span>
-              </span>
-            </a>
+          <div className="mt-10 hidden gap-3 animate-fade-in [animation-delay:500ms] z-10 lg:absolute lg:flex lg:right-10 lg:top-24 lg:mt-0 lg:w-[260px] lg:flex-col">
             {googleTile && (
               <a
                 href={STATS.googleUrl ?? undefined}

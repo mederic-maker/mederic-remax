@@ -170,6 +170,9 @@ export const AMBIANCE = {
   aerial: '/ambiance/aerial.jpg',
 }
 
+/** Photo détourée de Médéric, mise en vedette dans le haut de page. */
+export const HERO_PERSON: string | null = '/photos/mederic-hero.png'
+
 export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 
 /** Réseaux sociaux (vérifiés le 12 déc. 2026) */
