@@ -16,7 +16,7 @@ const monthYear = (d: string) =>
 function SaleCard({ sale }: { sale: Sale }) {
   const sold = sale.side === 'vendeur'
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink2 transition-all duration-500 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+    <article className="spotlight group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink2 transition-all duration-500 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
       <div className="relative aspect-[4/5] overflow-hidden">
         {sale.photo ? (
           <Image

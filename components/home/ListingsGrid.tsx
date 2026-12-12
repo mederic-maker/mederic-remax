@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import { ArrowUpRight, Bath, BedDouble } from 'lucide-react'
+import { ArrowUpRight, Bath, BedDouble, CalendarCheck } from 'lucide-react'
 import type { Listing } from '@/lib/site-data'
 import { goToContact } from './IntentPicker'
 
@@ -25,9 +25,8 @@ function Card({ l, big = false }: { l: Listing; big?: boolean }) {
       `Bonjour Médéric, je suis intéressé(e) par ${l.rent ? 'la location au' : 'la propriété au'} ${l.address}, ${l.city}. J'aimerais avoir plus d'informations ou planifier une visite.`
     )
   return (
-    <button
-      onClick={ask}
-      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-ink2 text-left transition-all duration-500 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_30px_70px_rgba(0,0,0,0.6)] ${
+    <article
+      className={`spotlight group relative overflow-hidden rounded-3xl border border-white/10 bg-ink2 text-left transition-all duration-500 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_30px_70px_rgba(0,0,0,0.6)] ${
         big ? 'lg:col-span-2 lg:row-span-2' : ''
       }`}
     >
@@ -47,10 +46,10 @@ function Card({ l, big = false }: { l: Listing; big?: boolean }) {
         >
           {l.rent ? 'À louer' : 'À vendre'}
         </span>
-        <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/50 text-snow opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100">
-          <ArrowUpRight size={16} />
+        <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-white/20 bg-ink/55 px-3 py-1.5 text-2xs font-medium uppercase tracking-[0.14em] text-snow backdrop-blur transition-all duration-300 group-hover:border-white/40 group-hover:bg-crimson">
+          Voir la fiche <ArrowUpRight size={13} />
         </span>
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6">
           <div className={`font-serif leading-none text-snow ${big ? 'text-[clamp(36px,4.4vw,60px)]' : 'text-[34px]'}`}>
             {money(l.price)}
             {l.rent && <span className="ml-1 font-sans text-base text-fog">/ mois</span>}
@@ -61,8 +60,22 @@ function Card({ l, big = false }: { l: Listing; big?: boolean }) {
             <span className="flex items-center gap-1.5"><BedDouble size={14} className="text-navy-soft" /> {l.beds}</span>
             <span className="flex items-center gap-1.5"><Bath size={14} className="text-navy-soft" /> {l.baths}</span>
           </div>
+          <button
+            type="button"
+            onClick={ask}
+            className="pointer-events-auto relative z-10 mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-medium text-snow backdrop-blur transition-colors hover:border-crimson-bright hover:bg-crimson"
+          >
+            <CalendarCheck size={14} /> Demander une visite
+          </button>
         </div>
       </div>
-    </button>
+      <a
+        href={l.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Voir la fiche RE/MAX du ${l.address}, ${l.city}`}
+        className="absolute inset-0"
+      />
+    </article>
   )
 }

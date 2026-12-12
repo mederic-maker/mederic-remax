@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Phone, Mail, MapPin } from 'lucide-react'
+import { SOCIALS } from '@/lib/site-data'
+import { InstagramIcon, FacebookIcon, TikTokIcon } from '@/components/home/SocialIcons'
 
 export default function Footer() {
   return (
@@ -13,6 +15,24 @@ export default function Footer() {
           <p className="text-md text-fog leading-[1.8] max-w-[320px]">
             Vendre ou acheter avec confiance à Gatineau, au Québec, et dans les alentours.
           </p>
+          <div className="mt-6 flex gap-3">
+            {[
+              { href: SOCIALS.instagram.url, label: 'Instagram', Icon: InstagramIcon },
+              { href: SOCIALS.facebook.url, label: 'Facebook', Icon: FacebookIcon },
+              { href: SOCIALS.tiktok.url, label: 'TikTok', Icon: TikTokIcon },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-fog transition-all hover:-translate-y-0.5 hover:border-crimson-bright hover:bg-crimson hover:text-white"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Navigation */}
@@ -24,6 +44,8 @@ export default function Footer() {
             <li><Link href="/#ventes" className="text-fog hover:text-snow transition-colors link-underline">Résultats</Link></li>
             <li><Link href="/#about" className="text-fog hover:text-snow transition-colors link-underline">Qui suis-je</Link></li>
             <li><Link href="/#avis" className="text-fog hover:text-snow transition-colors link-underline">Avis</Link></li>
+            <li><Link href="/#reseaux" className="text-fog hover:text-snow transition-colors link-underline">Réseaux sociaux</Link></li>
+            <li><a href={SOCIALS.remax.url} target="_blank" rel="noopener noreferrer" className="text-fog hover:text-snow transition-colors link-underline">Ma fiche RE/MAX Québec</a></li>
             <li><Link href="/#contact" className="text-fog hover:text-snow transition-colors link-underline">Contact</Link></li>
           </ul>
         </div>

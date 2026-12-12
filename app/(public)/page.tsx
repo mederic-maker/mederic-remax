@@ -8,6 +8,7 @@ import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
 import HeroBackdrop from '@/components/home/HeroBackdrop'
 import ListingsGrid from '@/components/home/ListingsGrid'
+import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker, { GoogleG, Stars } from '@/components/home/ReviewTicker'
 import { AREAS, DRAFT, HERO_IMAGES, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
 import { Clock, Handshake, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
@@ -228,8 +229,8 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="text-lg leading-[1.8] text-fog lg:pb-3">
-                À vendre ou à louer, de Papineauville à Aylmer. Une propriété vous intéresse&nbsp;? Cliquez
-                dessus&nbsp;: votre demande de visite est prête en une seconde.
+                À vendre ou à louer, de Papineauville à Aylmer. Cliquez sur une propriété pour voir sa fiche
+                complète sur RE/MAX Québec, ou demandez une visite en un clic.
               </p>
             </Reveal>
             <Reveal>
@@ -409,6 +410,35 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ═════════════ RÉSEAUX SOCIAUX ═════════════ */}
+      <section id="reseaux" className="relative overflow-hidden py-24 md:py-32">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-crimson/[0.08] blur-[150px]" />
+        <div className={`${wrap} relative`}>
+          <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <div className="eyebrow mb-5">Réseaux sociaux</div>
+              <h2 className="font-serif text-[clamp(38px,5vw,72px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow">
+                Suivez le marché
+                <br />
+                <em className="font-light italic text-ash">avec moi.</em>
+              </h2>
+            </div>
+            <p className="text-lg leading-[1.8] text-fog lg:pb-3">
+              Nouvelles inscriptions, visites vidéo, ventes conclues et conseils pour acheter ou vendre à
+              Gatineau.{STATS.socialViews ? (
+                <>
+                  {' '}<span className="text-snow">{STATS.socialViews.toLocaleString('fr-CA')}+ vues</span> sur mes réseaux{' '}
+                  {STATS.socialViewsPeriod}.
+                </>
+              ) : null}
+            </p>
+          </Reveal>
+          <Reveal>
+            <SocialSection />
+          </Reveal>
+        </div>
+      </section>
 
       {/* ═════════════ FAQ ═════════════ */}
       <section id="faq" className="py-24 md:py-32">

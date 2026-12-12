@@ -48,6 +48,8 @@ export interface Listing {
   beds: number
   baths: number
   photo: string
+  /** Fiche de l'inscription sur remax-quebec.com */
+  url: string
 }
 
 export interface Review {
@@ -141,26 +143,33 @@ export const REVIEWS: Review[] = [
 
 /** Inscriptions en cours (source : remaxvision.ca, page de Médéric, 11 déc. 2026). */
 export const LISTINGS: Listing[] = [
-  { address: '68, rue de Bourdon', city: 'Gatineau', type: 'Maison à étages', price: 897777, rent: false, beds: 7, baths: 3, photo: '/inscriptions/68-bourdon.jpg' },
-  { address: '253, rue Laval', city: 'Papineauville', type: 'Maison de plain-pied', price: 179000, rent: false, beds: 3, baths: 1, photo: '/inscriptions/253-laval.jpg' },
-  { address: '303-88, rue Front', city: 'Aylmer', type: 'Condo', price: 169900, rent: false, beds: 2, baths: 1, photo: '/inscriptions/303-88-front.jpg' },
-  { address: '126, rue Laflamme', city: 'Gatineau', type: 'Appartement', price: 1875, rent: true, beds: 3, baths: 1, photo: '/inscriptions/126-laflamme.jpg' },
-  { address: '203-81, rue Pearson', city: 'Aylmer', type: 'Appartement', price: 1800, rent: true, beds: 2, baths: 1, photo: '/inscriptions/203-81-pearson.jpg' },
-  { address: '1-11, rue Charlevoix', city: 'Hull', type: 'Appartement', price: 1625, rent: true, beds: 3, baths: 1, photo: '/inscriptions/1-11-charlevoix.jpg' },
+  { address: '68, rue de Bourdon', city: 'Gatineau', type: 'Maison à étages', price: 897777, rent: false, beds: 7, baths: 3, photo: '/inscriptions/68-bourdon.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/maison-a-vendre-outaouais/68-rue-de-bourdon-gatineau-gatineau-ferme-limbour-limbour-19830929' },
+  { address: '253, rue Laval', city: 'Papineauville', type: 'Maison de plain-pied', price: 179000, rent: false, beds: 3, baths: 1, photo: '/inscriptions/253-laval.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/maison-a-vendre-outaouais/253-rue-laval-papineauville-15220580' },
+  { address: '303-88, rue Front', city: 'Aylmer', type: 'Condo', price: 169900, rent: false, beds: 2, baths: 1, photo: '/inscriptions/303-88-front.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/condo-a-vendre/88-rue-front-gatineau-aylmer-mcleod-18343952' },
+  { address: '126, rue Laflamme', city: 'Gatineau', type: 'Appartement', price: 1875, rent: true, beds: 3, baths: 1, photo: '/inscriptions/126-laflamme.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/condo-a-louer-outaouais/126-rue-laflamme-gatineau-gatineau-hopital-val-boisee-16829108' },
+  { address: '203-81, rue Pearson', city: 'Aylmer', type: 'Appartement', price: 1800, rent: true, beds: 2, baths: 1, photo: '/inscriptions/203-81-pearson.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/condo-a-louer-outaouais/81-rue-pearson-gatineau-aylmer-mcleod-17765858' },
+  { address: '1-11, rue Charlevoix', city: 'Hull', type: 'Appartement', price: 1625, rent: true, beds: 3, baths: 1, photo: '/inscriptions/1-11-charlevoix.jpg',
+    url: 'https://www.remax-quebec.com/fr/proprietes/condo-a-louer-outaouais/11-rue-charlevoix-gatineau-hull-ile-de-hull-16774182' },
 ]
 
 /** Photos qui défilent en fond du haut de page (propriétés mises en marché par Médéric). */
 export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 
+/** Réseaux sociaux (vérifiés le 12 déc. 2026) */
+export const SOCIALS = {
+  instagram: { handle: '@mederic.souccar', url: 'https://www.instagram.com/mederic.souccar/' },
+  facebook: { handle: 'Mederic Souccar', url: 'https://www.facebook.com/mederic.souccar' },
+  tiktok: { handle: '@mederic.souccar', url: 'https://www.tiktok.com/@mederic.souccar' },
+  remax: { handle: 'Fiche RE/MAX Québec', url: 'https://www.remax-quebec.com/fr/courtiers-immobiliers/mederic.souccar' },
+}
+
 /** Portrait professionnel, ex. '/photos/mederic.jpg' (fichier dans /public). */
 export const PORTRAIT: string | null = '/photos/mederic.jpg'
-
-/** Réseaux sociaux (null = masqué). */
-export const SOCIALS = {
-  instagram: null as string | null,
-  facebook: null as string | null,
-  tiktok: null as string | null,
-}
 
 /** Secteurs desservis (bandeau défilant). */
 export const AREAS = [
