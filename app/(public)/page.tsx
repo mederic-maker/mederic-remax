@@ -257,6 +257,19 @@ export default function HomePage() {
       <section id="methode" className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image src={AMBIANCE.interior} alt="" fill sizes="100vw" className="object-cover" />
+          {AMBIANCE.interiorVideo && (
+            <video
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover"
+              src={AMBIANCE.interiorVideo}
+              poster={AMBIANCE.interior}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          )}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,12,0.95)_0%,rgba(5,7,12,0.55)_35%,rgba(5,7,12,0.6)_65%,rgba(5,7,12,0.97)_100%)]" />
         </div>
         <div className={`${wrap} relative py-28 md:py-40`}>

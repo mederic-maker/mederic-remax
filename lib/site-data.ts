@@ -167,6 +167,7 @@ export const AMBIANCE = {
   heroMobile: '/ambiance/maison-drone-v.jpg',
   heroVideo: '/ambiance/maison-drone.mp4' as string | null,
   interior: '/ambiance/ete-interieur.jpg',
+  interiorVideo: '/ambiance/salon-vivant.mp4' as string | null,
   aerial: '/ambiance/ete-aerien.jpg',
 }
 
