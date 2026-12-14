@@ -10,7 +10,8 @@ function resendClient(): Resend {
 // Sans domaine vérifié chez Resend, seule l'adresse de test onboarding@resend.dev peut envoyer,
 // et seulement vers le courriel du compte Resend (suffisant pour les notifications à Médéric).
 // Une fois medericsouccar.com vérifié dans Resend, définir RESEND_FROM="Médéric Souccar <mederic@medericsouccar.com>".
-const FROM = process.env.RESEND_FROM ?? 'Site medericsouccar.com <onboarding@resend.dev>'
+const FALLBACK_FROM = 'Site medericsouccar.com <onboarding@resend.dev>'
+const FROM = process.env.RESEND_FROM || FALLBACK_FROM
 const BROKER_EMAIL = process.env.BROKER_EMAIL ?? 'mederic@medericsouccar.com'
 /** Les courriels aux clients exigent un domaine vérifié (RESEND_FROM défini). */
 export const canEmailLeads = () => Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM)
@@ -28,8 +29,8 @@ export async function sendNewLeadNotification(lead: {
   const tel = lead.phone ? String(lead.phone).replace(/[^\d+]/g, '') : ''
   const row = (k: string, v: string) =>
     `<tr><td style="padding:10px 0;color:#7a8091;width:110px;font-size:13px;">${k}</td><td style="padding:10px 0;font-size:15px;">${v}</td></tr>`
-  const { error } = await resendClient().emails.send({
-    from: FROM,
+  const send = (from: string) => resendClient().emails.send({
+    from,
     to: BROKER_EMAIL,
     ...(lead.email ? { reply_to: lead.email } : {}),
     subject: `Nouveau message du site : ${lead.first_name} ${lead.last_name}`,
@@ -55,6 +56,13 @@ export async function sendNewLeadNotification(lead: {
       </div>
     `,
   })
+  let { error } = await send(FROM)
+  // Si l'adresse d'envoi (RESEND_FROM) n'est pas encore vérifiée chez Resend,
+  // on se rabat sur l'adresse de test de Resend, qui peut toujours écrire au titulaire du compte.
+  if (error && FROM !== FALLBACK_FROM) {
+    console.error('[email] envoi avec RESEND_FROM refusé, repli sur resend.dev :', error.message)
+    ;({ error } = await send(FALLBACK_FROM))
+  }
   if (error) throw new Error(`Resend: ${error.message}`)
 }
 
