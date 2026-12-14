@@ -27,30 +27,40 @@ export function goToContact(message?: string) {
   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
 }
 
-/** Carte « Par quoi on commence ? » du haut de page. */
+/** Carte « Par quoi on commence ? » du haut de page (pleine, non transparente). */
 export default function IntentPicker() {
   return (
-    <div className="glass rounded-3xl p-6 sm:p-8">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-ink2 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.85)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-5 sm:px-8">
         <div className="font-serif text-[28px] leading-tight text-snow sm:text-[34px]">Par quoi on commence&nbsp;?</div>
-        <span className="text-xs uppercase tracking-[0.14em] text-fog">Réponse le jour même</span>
+        <span className="flex items-center gap-2 rounded-full bg-white/[0.07] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-snow/90">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          Réponse le jour même
+        </span>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {INTENTS.map((it) => (
+      <div className="grid grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-white/10">
+        {INTENTS.map((it, i) => (
           <button
             key={it.title}
             onClick={() => goToContact(it.message)}
-            className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-left sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-crimson-bright/60 hover:bg-crimson/[0.12] sm:flex-col sm:items-start"
+            className={`group relative flex items-center gap-4 px-6 py-5 text-left transition-colors duration-300 hover:bg-crimson/[0.14] sm:flex-col sm:items-start sm:gap-4 sm:px-7 sm:py-7 ${
+              i > 0 ? 'max-sm:border-t max-sm:border-white/10' : ''
+            }`}
           >
-            <it.icon size={24} strokeWidth={1.5} className="shrink-0 text-crimson-bright" />
-            <span className="flex-1">
-              <span className="block text-lg font-medium text-snow">{it.title}</span>
-              <span className="mt-0.5 block text-sm text-fog">{it.sub}</span>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-crimson-bright text-white shadow-[0_8px_24px_-8px_rgba(229,48,62,0.7)] transition-transform duration-300 group-hover:scale-110">
+              <it.icon size={22} strokeWidth={1.8} />
             </span>
-            <ArrowUpRight
-              size={14}
-              className="text-ash transition-colors group-hover:text-crimson-bright sm:hidden"
-            />
+            <span className="flex-1">
+              <span className="block text-lg font-semibold text-snow sm:text-xl">{it.title}</span>
+              <span className="mt-1 block text-[15px] leading-snug text-snow/75">{it.sub}</span>
+            </span>
+            <span className="flex items-center gap-1 text-sm font-medium text-crimson-bright sm:mt-auto">
+              <span className="max-sm:hidden">Commencer</span>
+              <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
           </button>
         ))}
       </div>

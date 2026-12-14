@@ -7,11 +7,12 @@ import SalesMarquee from '@/components/home/SalesMarquee'
 import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
 import HeroCinema from '@/components/home/HeroCinema'
+import HeroStats from '@/components/home/HeroStats'
 import ListingsGrid from '@/components/home/ListingsGrid'
 import SocialSection from '@/components/home/SocialSection'
-import ReviewTicker, { GoogleG, Stars } from '@/components/home/ReviewTicker'
+import ReviewTicker from '@/components/home/ReviewTicker'
 import { AMBIANCE, AREAS, HERO_PERSON, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
-import { Clock, Handshake, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { ClipboardList, Clock, Handshake, Landmark, Mail, MapPin, MessageSquareText, Phone, ShieldCheck } from 'lucide-react'
 
 const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
 
@@ -23,9 +24,12 @@ const STEPS = [
 ]
 
 const VALUES = [
-  { icon: Clock, title: 'Une réponse le jour même', text: 'Vous me joignez directement. Et pendant la mise en marché, un compte rendu chaque semaine.' },
-  { icon: ShieldCheck, title: 'Tranquilli-T, à mes frais', text: 'La protection RE/MAX Tranquilli-T est incluse pour chaque client : délai, désistement et assistance juridique.' },
+  { icon: Clock, title: 'Une réponse le jour même', text: 'Vous me joignez directement, par texto, appel ou courriel. Pas de boîte vocale qui traîne.' },
+  { icon: ClipboardList, title: 'Un plan clair avant de commencer', text: 'Le prix appuyé sur les ventes récentes du secteur, les photos pro et le calendrier de lancement, expliqués noir sur blanc.' },
+  { icon: MessageSquareText, title: 'Un compte rendu chaque semaine', text: 'Visites, commentaires des visiteurs et statistiques. Bilan complet aux jours 14 et 30.' },
   { icon: Handshake, title: 'Chaque offre analysée avec vous', text: 'Prix, financement, conditions, délais : on regarde tout ensemble, puis je négocie fermement.' },
+  { icon: Landmark, title: 'L’œil d’un ancien banquier', text: 'Pour les acheteurs : préapprobation, mise de fonds, budget réel. On part sur des bases solides.' },
+  { icon: ShieldCheck, title: 'Tranquilli-T, à mes frais', text: 'La protection RE/MAX Tranquilli-T est incluse pour chaque client : délai, désistement et assistance juridique.' },
 ]
 
 function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
@@ -82,7 +86,15 @@ export default function HomePage() {
   ]
   const shownTiles = (DRAFT ? tiles : tiles.filter((t) => t.value != null)).slice(0, 4)
   const showSales = SALES.length > 0 || DRAFT
-  const googleTile = STATS.googleRating != null
+  const heroStats = {
+    rating: STATS.googleRating,
+    count: STATS.googleCount,
+    url: STATS.googleUrl,
+    volume: stats.volume,
+    volumeYear: STATS.volumeYear,
+    volumePlus: STATS.volume != null,
+    latest: latest ? latest.address ?? latest.area : null,
+  }
 
   return (
     <>
@@ -90,22 +102,8 @@ export default function HomePage() {
       <section className="grain relative -mt-[76px] overflow-hidden pt-[76px]">
         <HeroCinema image={AMBIANCE.hero} imageMobile={AMBIANCE.heroMobile} video={AMBIANCE.heroVideo} />
 
-        {/* Médéric dans le décor (ordinateur) */}
-        {HERO_PERSON && (
-          <div aria-hidden className="pointer-events-none absolute bottom-0 left-[44%] hidden h-[min(97%,1040px)] w-[min(40vw,780px)] animate-fade-in lg:block">
-            <Image
-              src={HERO_PERSON}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 1px"
-              className="object-contain object-bottom [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.5))]"
-            />
-          </div>
-        )}
-
-        <div className={`${wrap} relative flex min-h-[calc(100svh-120px)] flex-col justify-center py-14 lg:py-20`}>
-          <div className="relative z-10 max-w-[720px] lg:max-w-[46%]">
+        <div className={`${wrap} relative grid min-h-[calc(100svh-120px)] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-8`}>
+          <div className="relative z-10 flex flex-col justify-center py-14 lg:py-20">
             <div className="mb-8 flex animate-fade-up items-center gap-4">
               <Image
                 src="/brand/remax-vision-blanc.png"
@@ -123,20 +121,21 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,7vw,112px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
+            <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,6.6vw,108px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
               Des résultats
               <br />
               qui se <em className="text-brand-grad pr-3 font-light italic">chiffrent.</em>
             </h1>
 
-            <p className="mb-10 max-w-[540px] animate-fade-up text-lg leading-[1.8] text-fog [animation-delay:200ms]">
+            <p className="mb-10 max-w-[540px] animate-fade-up text-lg leading-[1.8] text-snow/85 [animation-delay:200ms] [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]">
               Moi, c&apos;est Médéric. Vendre, acheter ou évaluer à Gatineau&nbsp;: vous traitez avec moi du
               début à la fin. Une stratégie claire, une négociation serrée, et des chiffres réels pour le
               prouver.
             </p>
 
+            {/* Photo + chiffres (mobile) */}
             {HERO_PERSON && (
-              <div className="relative -mx-6 -mt-2 h-[480px] sm:h-[580px] lg:hidden">
+              <div className="relative -mx-6 -mt-4 h-[440px] sm:h-[560px] lg:hidden">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
@@ -146,43 +145,28 @@ export default function HomePage() {
                 />
               </div>
             )}
+            <HeroStats {...heroStats} className="relative z-10 mb-6 lg:hidden" />
 
-            <div className="relative z-10 -mt-32 max-w-[640px] animate-fade-up [animation-delay:300ms] max-lg:[&>.glass]:bg-[rgba(8,10,18,0.88)] lg:mt-0">
+            <div className="relative z-10 max-w-[680px] animate-fade-up [animation-delay:300ms]">
               <IntentPicker />
             </div>
           </div>
 
-          {/* Cartes flottantes */}
-          <div className="mt-10 hidden gap-3 animate-fade-in [animation-delay:500ms] z-10 lg:absolute lg:flex lg:right-10 lg:top-24 lg:mt-0 lg:w-[260px] lg:flex-col">
-            {googleTile && (
-              <a
-                href={STATS.googleUrl ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass flex items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:border-white/25 lg:animate-float-slow"
-              >
-                <GoogleG size={26} />
-                <span>
-                  <span className="flex items-center gap-2">
-                    <span className="font-serif text-3xl leading-none text-snow">{STATS.googleRating!.toLocaleString('fr-CA')}</span>
-                    <Stars n={STATS.googleRating!} size={12} />
-                  </span>
-                  <span className="text-2xs uppercase tracking-[0.12em] text-ash">{STATS.googleCount} avis Google</span>
-                </span>
-              </a>
-            )}
-            {stats.volume != null && (
-              <div className="glass rounded-2xl px-5 py-4 lg:animate-float">
-                <div className="mb-1 text-2xs uppercase tracking-[0.14em] text-crimson-soft">
-                  {STATS.volumeYear ? `Ventes ${STATS.volumeYear}` : 'Volume conclu'}
-                </div>
-                <div className="font-serif text-4xl leading-none text-snow">
-                  {(stats.volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
-                  {STATS.volume != null ? '+' : ''}
-                </div>
-                {latest && <div className="mt-1 text-xs text-fog">Dernière : {latest.address ?? latest.area}</div>}
+          {/* Photo + chiffres (ordinateur) */}
+          <div className="relative hidden flex-col justify-end pb-10 pt-8 lg:flex">
+            {HERO_PERSON && (
+              <div className="relative h-[clamp(560px,calc(100svh-250px),940px)] w-[112%] animate-fade-in">
+                <Image
+                  src={HERO_PERSON}
+                  alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 45vw, 1px"
+                  className="object-contain object-[85%_100%] [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.55))]"
+                />
               </div>
             )}
+            <HeroStats {...heroStats} className="relative z-10 -mt-px animate-fade-up [animation-delay:400ms]" />
           </div>
         </div>
 
@@ -295,16 +279,21 @@ export default function HomePage() {
               <em className="text-brand-grad pr-2 italic">Je la mets en marché.</em>
             </blockquote>
           </Reveal>
-          <div className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+          <div className="relative mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+            <div aria-hidden className="absolute left-[12%] right-[12%] top-7 hidden h-[2px] bg-white/20 lg:block" />
             {STEPS.map((st, i) => (
-              <Reveal key={st.n} delay={i * 110}>
-                <div className="glass group h-full rounded-2xl p-5 transition-colors hover:border-crimson-bright/60 sm:p-6">
-                  <div className="mb-4 flex items-baseline justify-between gap-3">
-                    <span className="font-serif text-3xl italic text-crimson-soft">{st.n}</span>
-                    <span className="text-right text-[10px] uppercase tracking-[0.14em] text-ash">{st.when}</span>
+              <Reveal key={st.n} delay={i * 110} className="relative">
+                <div className="group flex h-full flex-col items-center text-center">
+                  <span className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-crimson-bright font-serif text-2xl text-white shadow-[0_0_0_8px_rgba(5,7,12,0.9),0_12px_30px_-8px_rgba(229,48,62,0.8)] transition-transform duration-300 group-hover:scale-110">
+                    {i + 1}
+                  </span>
+                  <div className="flex h-full w-full flex-col rounded-2xl border border-white/10 bg-ink2 p-6 text-left shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-300 group-hover:border-crimson-bright/70">
+                    <span className="mb-3 self-start rounded-full bg-crimson-bright/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-crimson-soft">
+                      {st.when}
+                    </span>
+                    <h3 className="mb-3 font-serif text-3xl text-snow">{st.title}</h3>
+                    <p className="text-[15px] leading-[1.75] text-snow/80">{st.text}</p>
                   </div>
-                  <h3 className="mb-2 font-serif text-2xl text-snow">{st.title}</h3>
-                  <p className="text-sm leading-[1.7] text-fog">{st.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -318,7 +307,7 @@ export default function HomePage() {
           <Reveal>
             <div className="relative">
               <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
-              <div className="glass absolute -bottom-6 right-6 rounded-2xl px-5 py-4">
+              <div className="absolute -bottom-6 right-6 rounded-2xl border border-white/10 bg-ink2 px-5 py-4 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)]">
                 <div className="font-serif text-2xl text-snow">Médéric Souccar</div>
                 <div className="text-2xs uppercase tracking-[0.16em] text-crimson-soft">Courtier immobilier · RE/MAX Vision</div>
               </div>
@@ -331,23 +320,39 @@ export default function HomePage() {
               <h2 className="mb-7 font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
                 Un seul interlocuteur, <em className="font-light italic text-ash">du premier café aux clés.</em>
               </h2>
-              <p className="mb-5 max-w-[580px] text-lg leading-[1.85] text-fog">
-                Originaire de Gatineau, je suis passé par la banque (TD Canada Trust) et la location
-                résidentielle avant de devenir courtier chez RE/MAX Vision. Je connais les acheteurs
-                d&apos;ici&nbsp;: ce qu&apos;ils cherchent et comment ils financent leur achat.
+              <p className="mb-5 max-w-[620px] text-lg leading-[1.85] text-snow/85">
+                Je m&apos;appelle Médéric Souccar, je suis originaire de Gatineau et je suis courtier immobilier
+                résidentiel chez RE/MAX Vision. Avant l&apos;immobilier, j&apos;ai travaillé en banque chez TD Canada
+                Trust, puis en location résidentielle. J&apos;y ai appris à lire un dossier de financement et à
+                comprendre ce que les acheteurs d&apos;ici recherchent vraiment.
               </p>
-              <p className="mb-10 max-w-[580px] text-lg leading-[1.85] text-fog">
-                Deux AEC en courtage résidentiel et commercial, une présence forte sur les réseaux sociaux,
-                et un plan concret pour chaque propriété.
+              <p className="mb-5 max-w-[620px] text-lg leading-[1.85] text-snow/85">
+                J&apos;ai deux AEC, en courtage résidentiel et en courtage commercial. Sur les réseaux sociaux, je
+                présente mes propriétés en vidéo, pour qu&apos;elle soit vue par les acheteurs de la région bien
+                au-delà de Centris.
+              </p>
+              <p className="mb-10 max-w-[620px] text-lg leading-[1.85] text-snow/85">
+                Ma façon de travailler est simple&nbsp;: vous traitez avec moi, du début à la fin. Pas de
+                transfert à un adjoint, pas de message qui reste sans réponse. Je vous dis les choses
+                franchement, chiffres à l&apos;appui, pour que chaque décision soit la vôtre.
               </p>
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Reveal>
+              <h3 className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-snow">
+                <span className="h-px w-8 bg-crimson-bright" />À quoi vous attendre avec moi
+              </h3>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {VALUES.map((v, i) => (
-                <Reveal key={v.title} delay={i * 100}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-navy-bright/50">
-                    <v.icon size={20} strokeWidth={1.4} className="mb-4 text-crimson-bright" />
-                    <h3 className="mb-2 text-md font-medium text-snow">{v.title}</h3>
-                    <p className="text-sm leading-[1.7] text-fog">{v.text}</p>
+                <Reveal key={v.title} delay={i * 80}>
+                  <div className="flex h-full gap-4 rounded-2xl border border-white/10 bg-ink2 p-5 transition-colors hover:border-crimson-bright/60">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-crimson-bright/15">
+                      <v.icon size={19} strokeWidth={1.6} className="text-crimson-bright" />
+                    </span>
+                    <span>
+                      <span className="mb-1 block text-md font-semibold text-snow">{v.title}</span>
+                      <span className="block text-[15px] leading-[1.7] text-snow/75">{v.text}</span>
+                    </span>
                   </div>
                 </Reveal>
               ))}
