@@ -18,16 +18,16 @@ export default function HeroStats({ rating, count, url, volume, volumeYear, volu
   const both = rating != null && volume != null
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/10 bg-ink2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] ${className}`}
+      className={`glass-tint relative overflow-hidden rounded-2xl ${className}`}
     >
-      <div className="h-1 w-full bg-crimson-bright" />
-      <div className={`grid ${both ? 'grid-cols-2' : 'grid-cols-1'} divide-x divide-white/10`}>
+      <div className="h-[3px] w-full bg-crimson-bright" />
+      <div className={`grid ${both ? 'grid-cols-2' : 'grid-cols-1'} divide-x divide-white/15`}>
         {rating != null && (
           <a
             href={url ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-center gap-2 px-5 py-5 transition-colors hover:bg-white/[0.03] sm:px-7 sm:py-6"
+            className="group flex flex-col justify-center gap-2 px-5 py-5 transition-colors hover:bg-white/[0.06] sm:px-7 sm:py-6"
           >
             <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-snow/80">
               <GoogleG size={18} /> Avis Google
@@ -38,7 +38,7 @@ export default function HeroStats({ rating, count, url, volume, volumeYear, volu
               </span>
               <Stars n={rating} size={16} />
             </span>
-            <span className="flex items-center gap-1 text-sm text-snow/75">
+            <span className="flex items-center gap-1 text-sm text-snow/85">
               {count ? `${count} avis sur Google` : 'Note moyenne'}
               <ArrowUpRight size={14} className="text-crimson-bright opacity-0 transition-opacity group-hover:opacity-100" />
             </span>
@@ -53,7 +53,7 @@ export default function HeroStats({ rating, count, url, volume, volumeYear, volu
               {(volume / 1_000_000).toLocaleString('fr-CA', { maximumFractionDigits: 1 })}&nbsp;M$
               {volumePlus ? <span className="text-crimson-bright">+</span> : null}
             </span>
-            <span className="truncate text-sm text-snow/75">{latest ? `Dernière : ${latest}` : 'en transactions conclues'}</span>
+            <span className="truncate text-sm text-snow/85">{latest ? `Dernière : ${latest}` : 'en transactions conclues'}</span>
           </div>
         )}
       </div>

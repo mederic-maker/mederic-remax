@@ -284,15 +284,15 @@ export default function HomePage() {
             {STEPS.map((st, i) => (
               <Reveal key={st.n} delay={i * 110} className="relative">
                 <div className="group flex h-full flex-col items-center text-center">
-                  <span className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-crimson-bright font-serif text-2xl text-white shadow-[0_0_0_8px_rgba(5,7,12,0.9),0_12px_30px_-8px_rgba(229,48,62,0.8)] transition-transform duration-300 group-hover:scale-110">
+                  <span className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-crimson-bright font-serif text-2xl text-white ring-4 ring-white/15 shadow-[0_12px_30px_-8px_rgba(229,48,62,0.8)] transition-transform duration-300 group-hover:scale-110">
                     {i + 1}
                   </span>
-                  <div className="flex h-full w-full flex-col rounded-2xl border border-white/10 bg-ink2 p-6 text-left shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-300 group-hover:border-crimson-bright/70">
+                  <div className="glass-tint flex h-full w-full flex-col rounded-2xl p-6 text-left transition-transform duration-300 group-hover:-translate-y-1">
                     <span className="mb-3 self-start rounded-full bg-crimson-bright/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-crimson-soft">
                       {st.when}
                     </span>
                     <h3 className="mb-3 font-serif text-3xl text-snow">{st.title}</h3>
-                    <p className="text-[15px] leading-[1.75] text-snow/80">{st.text}</p>
+                    <p className="text-[15px] leading-[1.75] text-snow/90">{st.text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -307,7 +307,7 @@ export default function HomePage() {
           <Reveal>
             <div className="relative">
               <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
-              <div className="absolute -bottom-6 right-6 rounded-2xl border border-white/10 bg-ink2 px-5 py-4 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)]">
+              <div className="glass-tint absolute -bottom-6 right-6 rounded-2xl px-5 py-4">
                 <div className="font-serif text-2xl text-snow">Médéric Souccar</div>
                 <div className="text-2xs uppercase tracking-[0.16em] text-crimson-soft">Courtier immobilier · RE/MAX Vision</div>
               </div>
@@ -345,7 +345,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {VALUES.map((v, i) => (
                 <Reveal key={v.title} delay={i * 80}>
-                  <div className="flex h-full gap-4 rounded-2xl border border-white/10 bg-ink2 p-5 transition-colors hover:border-crimson-bright/60">
+                  <div className="glass-tint flex h-full gap-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-crimson-bright/15">
                       <v.icon size={19} strokeWidth={1.6} className="text-crimson-bright" />
                     </span>
