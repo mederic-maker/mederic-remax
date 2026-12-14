@@ -7,7 +7,6 @@ import SalesMarquee from '@/components/home/SalesMarquee'
 import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
 import HeroCinema from '@/components/home/HeroCinema'
-import HeroStats from '@/components/home/HeroStats'
 import ListingsGrid from '@/components/home/ListingsGrid'
 import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker from '@/components/home/ReviewTicker'
@@ -86,15 +85,6 @@ export default function HomePage() {
   ]
   const shownTiles = (DRAFT ? tiles : tiles.filter((t) => t.value != null)).slice(0, 4)
   const showSales = SALES.length > 0 || DRAFT
-  const heroStats = {
-    rating: STATS.googleRating,
-    count: STATS.googleCount,
-    url: STATS.googleUrl,
-    volume: stats.volume,
-    volumeYear: STATS.volumeYear,
-    volumePlus: STATS.volume != null,
-    latest: latest ? latest.address ?? latest.area : null,
-  }
 
   return (
     <>
@@ -102,7 +92,7 @@ export default function HomePage() {
       <section className="grain relative -mt-[76px] overflow-hidden pt-[76px]">
         <HeroCinema image={AMBIANCE.hero} imageMobile={AMBIANCE.heroMobile} video={AMBIANCE.heroVideo} />
 
-        <div className={`${wrap} relative grid min-h-[calc(100svh-120px)] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-8`}>
+        <div className={`mx-auto w-full max-w-[1480px] px-6 md:px-10 lg:pl-8 xl:pl-6 relative grid min-h-[calc(100svh-120px)] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-8`}>
           <div className="relative z-10 flex flex-col justify-center py-14 lg:py-20">
             <div className="mb-8 flex animate-fade-up items-center gap-4">
               <Image
@@ -135,7 +125,7 @@ export default function HomePage() {
 
             {/* Photo + chiffres (mobile) */}
             {HERO_PERSON && (
-              <div className="relative -mx-6 -mt-4 h-[440px] sm:h-[560px] lg:hidden">
+              <div className="relative -mx-6 -mt-4 mb-6 h-[440px] sm:h-[560px] lg:hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)]">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
@@ -145,7 +135,6 @@ export default function HomePage() {
                 />
               </div>
             )}
-            <HeroStats {...heroStats} className="relative z-10 mb-6 lg:hidden" />
 
             <div className="relative z-10 max-w-[680px] animate-fade-up [animation-delay:300ms]">
               <IntentPicker />
@@ -153,9 +142,9 @@ export default function HomePage() {
           </div>
 
           {/* Photo + chiffres (ordinateur) */}
-          <div className="relative hidden flex-col justify-end pb-10 pt-8 lg:flex">
+          <div className="relative hidden flex-col justify-end pt-8 lg:flex">
             {HERO_PERSON && (
-              <div className="relative h-[clamp(560px,calc(100svh-250px),940px)] w-[112%] animate-fade-in">
+              <div className="relative h-[clamp(560px,calc(100svh-170px),980px)] w-[112%] animate-fade-in [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
@@ -166,7 +155,6 @@ export default function HomePage() {
                 />
               </div>
             )}
-            <HeroStats {...heroStats} className="relative z-10 -mt-px animate-fade-up [animation-delay:400ms]" />
           </div>
         </div>
 

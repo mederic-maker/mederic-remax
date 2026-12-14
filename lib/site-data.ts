@@ -159,13 +159,13 @@ export const LISTINGS: Listing[] = [
 
 /** Photos qui défilent en fond du haut de page (propriétés mises en marché par Médéric). */
 /**
- * Images d'ambiance générées (Higgsfield, 12 déc. 2026). Décor seulement :
+ * Images d'ambiance générées (Higgsfield, 12 et 14 déc. 2026 ; vue aérienne façon Gatineau, pas une vraie prise de vue). Décor seulement :
  * ce ne sont pas des propriétés à vendre ni des ventes de Médéric.
  */
 export const AMBIANCE = {
-  hero: '/ambiance/ete-hero.jpg',
-  heroMobile: '/ambiance/ete-hero-v.jpg',
-  heroVideo: '/ambiance/ete-hero.mp4' as string | null,
+  hero: '/ambiance/gatineau-aerien.jpg',
+  heroMobile: '/ambiance/gatineau-aerien-v.jpg',
+  heroVideo: '/ambiance/gatineau-drone.mp4' as string | null,
   interior: '/ambiance/ete-interieur.jpg',
   aerial: '/ambiance/ete-aerien.jpg',
 }
