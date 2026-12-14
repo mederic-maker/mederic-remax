@@ -171,7 +171,7 @@ export const AMBIANCE = {
 }
 
 /** Photo détourée de Médéric, mise en vedette dans le haut de page. */
-export const HERO_PERSON: string | null = '/photos/mederic-vedette-2.png'
+export const HERO_PERSON: string | null = '/photos/mederic-vedette-3.png'
 
 export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 

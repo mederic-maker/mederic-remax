@@ -125,7 +125,7 @@ export default function HomePage() {
 
             {/* Photo + chiffres (mobile) */}
             {HERO_PERSON && (
-              <div className="relative -mx-6 -mt-4 mb-6 h-[440px] sm:h-[560px] lg:hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent)]">
+              <div className="relative -mx-6 -mt-4 mb-6 h-[440px] sm:h-[560px] lg:hidden">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
@@ -144,7 +144,7 @@ export default function HomePage() {
           {/* Photo + chiffres (ordinateur) */}
           <div className="relative hidden flex-col justify-end pt-8 lg:flex">
             {HERO_PERSON && (
-              <div className="relative h-[clamp(560px,calc(100svh-170px),980px)] w-[112%] animate-fade-in [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
+              <div className="relative h-[clamp(560px,calc(100svh-170px),980px)] w-[112%] animate-fade-in">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
