@@ -8,8 +8,9 @@ import { z } from 'zod'
 const leadSchema = z.object({
   first_name: z.string().trim().min(1).max(80),
   last_name:  z.string().trim().min(1).max(80),
-  email:      z.string().trim().email().max(160),
-  phone:      z.string().trim().max(40).optional().nullable(),
+  // Courriel optionnel, téléphone obligatoire (au moins 10 chiffres)
+  email:      z.union([z.literal(''), z.string().trim().email().max(160)]).optional().nullable(),
+  phone:      z.string().trim().max(40).refine((v) => v.replace(/\D/g, '').length >= 10, 'Téléphone invalide'),
   message:    z.string().trim().min(1).max(4000),
   listing_id: z.string().uuid().optional().nullable(),
   // Champ piège invisible : rempli seulement par les robots
@@ -29,7 +30,9 @@ export async function POST(req: NextRequest) {
   }
   const { website, ...data } = parsed.data
   if (website) return NextResponse.json({ ok: true }, { status: 201 }) // robot : on ignore poliment
-  const phone = data.phone || null
+  const phone = data.phone
+  // La colonne email est NOT NULL dans la base : chaîne vide quand le client n'en donne pas
+  const email = data.email?.trim() || ''
 
   // 1. Enregistrer le lead (sans bloquer les notifications si la base est en panne)
   let leadId: string | null = null
@@ -37,7 +40,7 @@ export async function POST(req: NextRequest) {
     const supabase = createServiceClient()
     const { data: lead, error } = await supabase
       .from('leads')
-      .insert({ ...data, phone, stage: 'nouveau' })
+      .insert({ ...data, email, phone, stage: 'nouveau' })
       .select('id')
       .single()
     if (error) throw error
@@ -47,7 +50,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Avertir Médéric : courriel, texto et notification push, en parallèle
-  const lead = { ...(data as { first_name: string; last_name: string; email: string; message: string }), phone }
+  const lead = { ...(data as { first_name: string; last_name: string; message: string }), email, phone }
   const tasks: Record<string, Promise<unknown>> = {
     push: sendPushToAll({
       title: `Nouveau message : ${data.first_name} ${data.last_name}`,
@@ -57,8 +60,8 @@ export async function POST(req: NextRequest) {
   }
   if (canEmailBroker()) tasks.courriel = sendNewLeadNotification(lead)
   if (canSms()) tasks.texto = sendBrokerLeadAlert(lead)
-  if (canEmailLeads()) tasks.bienvenue = sendLeadWelcomeEmail(lead)
-  if (canSms() && phone) tasks.texto_client = sendLeadWelcomeSms({ first_name: data.first_name, phone })
+  if (canEmailLeads() && email) tasks.bienvenue = sendLeadWelcomeEmail(lead)
+  if (canSms()) tasks.texto_client = sendLeadWelcomeSms({ first_name: data.first_name, phone })
 
   const names = Object.keys(tasks)
   const results = await Promise.allSettled(Object.values(tasks))

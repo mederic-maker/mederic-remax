@@ -33,7 +33,7 @@ export async function sendBrokerLeadAlert(lead: {
 }) {
   const body =
     `Nouveau message du site : ${lead.first_name} ${lead.last_name}` +
-    `${lead.phone ? ` · ${lead.phone}` : ''} · ${lead.email}` +
+    `${lead.phone ? ` · ${lead.phone}` : ''}${lead.email ? ` · ${lead.email}` : ''}` +
     (lead.message ? `\n« ${lead.message.slice(0, 220)} »` : '')
 
   return client().messages.create({ from: FROM, to: BROKER_PHONE, body })

@@ -31,7 +31,7 @@ export async function sendNewLeadNotification(lead: {
   const { error } = await resendClient().emails.send({
     from: FROM,
     to: BROKER_EMAIL,
-    reply_to: lead.email,
+    ...(lead.email ? { reply_to: lead.email } : {}),
     subject: `Nouveau message du site : ${lead.first_name} ${lead.last_name}`,
     html: `
       <div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#0b0d12;">
@@ -42,13 +42,13 @@ export async function sendNewLeadNotification(lead: {
         <div style="border:1px solid #e3e6ee;border-top:0;padding:8px 24px 24px;border-radius:0 0 14px 14px;">
           <table style="width:100%;border-collapse:collapse;margin:12px 0;">
             ${row('Nom', name)}
-            ${row('Courriel', `<a href="mailto:${esc(lead.email)}" style="color:#0b1a33;">${esc(lead.email)}</a>`)}
-            ${row('Téléphone', lead.phone ? `<a href="tel:${esc(tel)}" style="color:#0b1a33;">${esc(lead.phone)}</a>` : '—')}
+            ${row('Téléphone', lead.phone ? `<a href="tel:${esc(tel)}" style="color:#0b1a33;font-weight:600;">${esc(lead.phone)}</a>` : '—')}
+            ${row('Courriel', lead.email ? `<a href="mailto:${esc(lead.email)}" style="color:#0b1a33;">${esc(lead.email)}</a>` : 'Non fourni')}
           </table>
           <div style="background:#f4f6fa;border-left:3px solid #b3121f;padding:14px 16px;border-radius:6px;line-height:1.6;white-space:pre-wrap;font-size:15px;">${esc(lead.message)}</div>
           <div style="margin-top:22px;">
             ${tel ? `<a href="tel:${esc(tel)}" style="display:inline-block;background:#b3121f;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;margin:0 8px 8px 0;">Appeler</a>` : ''}
-            <a href="mailto:${esc(lead.email)}" style="display:inline-block;background:#0b1a33;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;margin:0 8px 8px 0;">Répondre par courriel</a>
+            ${lead.email ? `<a href="mailto:${esc(lead.email)}" style="display:inline-block;background:#0b1a33;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-size:14px;margin:0 8px 8px 0;">Répondre par courriel</a>` : ''}
             <a href="${SITE_URL}/crm/leads" style="display:inline-block;color:#0b1a33;padding:12px 4px;font-size:14px;">Voir dans le CRM →</a>
           </div>
         </div>

@@ -77,12 +77,23 @@ export default function ContactForm({ listingId }: { listingId?: string }) {
         </div>
       </div>
       <div>
-        <label htmlFor="cf-email" className="label">Courriel</label>
-        <input id="cf-email" name="email" type="email" required className="input-field" placeholder="jean@exemple.com" autoComplete="email" />
+        <label htmlFor="cf-phone" className="label">Téléphone</label>
+        <input
+          id="cf-phone"
+          name="phone"
+          type="tel"
+          required
+          inputMode="tel"
+          pattern="^[\s()+.\-]*(\d[\s()+.\-]*){10,15}$"
+          title="Entrez un numéro de téléphone à 10 chiffres, par exemple 819-555-1234"
+          className="input-field"
+          placeholder="819-555-1234"
+          autoComplete="tel"
+        />
       </div>
       <div>
-        <label htmlFor="cf-phone" className="label">Téléphone <span className="text-ash normal-case">(optionnel)</span></label>
-        <input id="cf-phone" name="phone" type="tel" className="input-field" placeholder="819-xxx-xxxx" autoComplete="tel" />
+        <label htmlFor="cf-email" className="label">Courriel <span className="text-ash normal-case">(optionnel)</span></label>
+        <input id="cf-email" name="email" type="email" className="input-field" placeholder="jean@exemple.com" autoComplete="email" />
       </div>
       <div>
         <label htmlFor="cf-message" className="label">Message</label>
