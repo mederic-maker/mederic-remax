@@ -163,15 +163,15 @@ export const LISTINGS: Listing[] = [
  * ce ne sont pas des propriétés à vendre ni des ventes de Médéric.
  */
 export const AMBIANCE = {
-  hero: '/ambiance/hero.jpg',
-  heroMobile: '/ambiance/hero-v.jpg',
-  heroVideo: '/ambiance/hero.mp4' as string | null,
-  interior: '/ambiance/interior.jpg',
-  aerial: '/ambiance/aerial.jpg',
+  hero: '/ambiance/ete-hero.jpg',
+  heroMobile: '/ambiance/ete-hero-v.jpg',
+  heroVideo: '/ambiance/ete-hero.mp4' as string | null,
+  interior: '/ambiance/ete-interieur.jpg',
+  aerial: '/ambiance/ete-aerien.jpg',
 }
 
 /** Photo détourée de Médéric, mise en vedette dans le haut de page. */
-export const HERO_PERSON: string | null = '/photos/mederic-hero.png'
+export const HERO_PERSON: string | null = '/photos/mederic-vedette.png'
 
 export const HERO_IMAGES = ['/hero/bourdon.jpg', '/hero/boulonnais.jpg', '/hero/emeraude.jpg', '/hero/coteau.jpg']
 

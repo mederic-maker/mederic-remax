@@ -92,27 +92,35 @@ export default function HomePage() {
 
         {/* Médéric dans le décor (ordinateur) */}
         {HERO_PERSON && (
-          <div aria-hidden className="pointer-events-none absolute bottom-0 left-[45%] hidden h-[min(86%,880px)] w-[min(36vw,700px)] animate-fade-in lg:block">
-            <div className="absolute bottom-[6%] left-1/2 h-[65%] w-[70%] -translate-x-1/2 rounded-full bg-ink/50 blur-[90px]" />
+          <div aria-hidden className="pointer-events-none absolute bottom-0 left-[44%] hidden h-[min(97%,1040px)] w-[min(40vw,780px)] animate-fade-in lg:block">
             <Image
               src={HERO_PERSON}
               alt=""
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 1px"
-              className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_78%,transparent_99%)] [filter:drop-shadow(0_30px_60px_rgba(0,0,0,0.55))]"
+              className="object-contain object-bottom [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.5))]"
             />
           </div>
         )}
 
         <div className={`${wrap} relative flex min-h-[calc(100svh-120px)] flex-col justify-center py-14 lg:py-20`}>
           <div className="relative z-10 max-w-[720px] lg:max-w-[46%]">
-            <div className="pill mb-8 animate-fade-up">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-bright opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-crimson-bright" />
+            <div className="mb-8 flex animate-fade-up items-center gap-4">
+              <Image
+                src="/brand/remax-vision-blanc.png"
+                alt="RE/MAX Vision, agence immobilière"
+                width={900}
+                height={550}
+                priority
+                className="h-[58px] w-auto sm:h-[68px] [filter:drop-shadow(0_4px_16px_rgba(0,0,0,0.45))]"
+              />
+              <span className="h-12 w-px bg-white/25" />
+              <span className="text-xs uppercase leading-relaxed tracking-[0.14em] text-snow/90">
+                Courtier immobilier
+                <br />
+                résidentiel
               </span>
-              Courtier immobilier résidentiel · RE/MAX Vision
             </div>
 
             <h1 className="mb-7 animate-fade-up font-serif text-[clamp(54px,7vw,112px)] font-normal leading-[0.92] tracking-[-0.025em] text-snow [animation-delay:100ms] [text-shadow:0_10px_60px_rgba(0,0,0,0.5)]">
@@ -128,18 +136,18 @@ export default function HomePage() {
             </p>
 
             {HERO_PERSON && (
-              <div className="relative -mx-6 -mt-4 mb-2 h-[460px] sm:h-[560px] lg:hidden">
+              <div className="relative -mx-6 -mt-2 h-[480px] sm:h-[580px] lg:hidden">
                 <Image
                   src={HERO_PERSON}
                   alt="Médéric Souccar, courtier immobilier RE/MAX Vision"
                   fill
                   sizes="100vw"
-                  className="object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)]"
+                  className="object-contain object-bottom [filter:drop-shadow(0_20px_40px_rgba(0,0,0,0.5))]"
                 />
               </div>
             )}
 
-            <div className="max-w-[640px] animate-fade-up [animation-delay:300ms]">
+            <div className="relative z-10 -mt-32 max-w-[640px] animate-fade-up [animation-delay:300ms] max-lg:[&>.glass]:bg-[rgba(8,10,18,0.88)] lg:mt-0">
               <IntentPicker />
             </div>
           </div>

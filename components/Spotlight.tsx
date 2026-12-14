@@ -34,7 +34,7 @@ export default function Spotlight() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]">
       <div
-        className="h-full origin-left bg-gradient-to-r from-navy-bright via-white/80 to-crimson-bright"
+        className="h-full origin-left bg-crimson-bright"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

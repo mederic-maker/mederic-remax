@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Phone } from 'lucide-react'
+import AttentionCTA from './AttentionCTA'
 
 const LINKS: { label: string; anchor?: string; href?: string }[] = [
   { label: 'Inscriptions', anchor: 'inscriptions' },
@@ -86,12 +87,12 @@ export default function Nav() {
             <Phone size={13} strokeWidth={1.8} className="text-crimson-bright" />
             819-743-9192
           </a>
-          <button onClick={() => scrollTo('contact')} className="btn-dark !py-2.5 text-[11px]">
-            Évaluation gratuite
-          </button>
+          <AttentionCTA onClick={() => scrollTo('contact')} />
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile : bouton + menu */}
+        <div className="flex items-center gap-3 lg:hidden">
+        <AttentionCTA compact label="Évaluation" onClick={() => scrollTo('contact')} className="max-[359px]:hidden" />
         <button
           className="lg:hidden p-2 -mr-2 text-snow"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -100,6 +101,7 @@ export default function Nav() {
         >
           {menuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile panel */}

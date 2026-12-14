@@ -59,6 +59,22 @@ const config: Config = {
         lg: '15px',
       },
       keyframes: {
+        'cta-glow': { '0%,100%': { opacity: '0.25' }, '50%': { opacity: '0.9' } },
+        'cta-ring': { '0%': { transform: 'scale(1)', opacity: '0.8' }, '70%,100%': { transform: 'scale(1.25,1.6)', opacity: '0' } },
+        'cta-shine': { '0%': { transform: 'translateX(0)' }, '35%,100%': { transform: 'translateX(450%)' } },
+        'cta-ripple': {
+          '0%,52%': { transform: 'scale(0)', opacity: '0' },
+          '55%': { transform: 'scale(1)', opacity: '0.85' },
+          '85%,100%': { transform: 'scale(14)', opacity: '0' },
+        },
+        'cta-cursor': {
+          '0%': { transform: 'translate(110px,70px)', opacity: '0' },
+          '12%': { opacity: '1' },
+          '45%': { transform: 'translate(0,0) scale(1)' },
+          '52%': { transform: 'translate(0,0) scale(0.8)' },
+          '60%': { transform: 'translate(0,0) scale(1)', opacity: '1' },
+          '100%': { transform: 'translate(18px,26px)', opacity: '0' },
+        },
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(24px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
@@ -95,6 +111,11 @@ const config: Config = {
         },
       },
       animation: {
+        'cta-glow': 'cta-glow 2.4s ease-in-out infinite',
+        'cta-ring': 'cta-ring 2.4s ease-out infinite',
+        'cta-shine': 'cta-shine 3.5s ease-in-out infinite',
+        'cta-ripple': 'cta-ripple 2.6s ease-out forwards',
+        'cta-cursor': 'cta-cursor 2.6s cubic-bezier(.3,.7,.3,1) forwards',
         'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fade-in 1s ease both',
         'spin-slow': 'spin-slow 24s linear infinite',

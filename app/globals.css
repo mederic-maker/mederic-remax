@@ -88,12 +88,12 @@
     @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04]
     px-4 py-1.5 text-xs tracking-[0.08em] text-fog backdrop-blur;
   }
-  /* Texte dégradé bleu → rouge (couleurs RE/MAX) */
+  /* Mot mis en valeur : couleur unie (plus de dégradé) */
   .text-brand-grad {
-    @apply bg-gradient-to-r from-navy-soft via-[#e8eefc] to-crimson-bright bg-clip-text text-transparent;
+    @apply text-snow;
   }
   .text-red-grad {
-    @apply bg-gradient-to-r from-crimson-soft via-crimson-bright to-crimson bg-clip-text text-transparent;
+    @apply text-crimson-bright;
   }
   /* Trou à combler (visible en développement seulement) */
   .todo {
