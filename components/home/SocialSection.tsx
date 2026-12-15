@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Play } from 'lucide-react'
 import { SOCIALS } from '@/lib/site-data'
 import { InstagramIcon, FacebookIcon, TikTokIcon } from './SocialIcons'
 
@@ -15,6 +15,10 @@ const MOSAIC = [
   '/hero/coteau.jpg',
   '/ventes/143-jules-verne.jpg',
 ]
+
+/** Aperçus pour Facebook (publications) et TikTok (vidéos verticales) : vraies photos de propriétés */
+const FB_POSTS = ['/ventes/65-emeraude.jpg', '/inscriptions/126-laflamme.jpg', '/ventes/40-lippizans.jpg']
+const TT_VIDEOS = ['/inscriptions/203-81-pearson.jpg', '/ventes/99-magog.jpg', '/ventes/639-jgr.jpg', '/hero/bourdon.jpg']
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 
@@ -61,17 +65,33 @@ export default function SocialSection() {
         <a
           href={SOCIALS.facebook.url}
           {...ext}
-          className="spotlight group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_85%_15%,rgba(24,119,242,0.35),transparent_60%),linear-gradient(160deg,#0d1730,#070b16)] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#1877f2]/50"
+          className="spotlight group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink2 p-3 transition-all duration-500 hover:-translate-y-1 hover:border-white/25"
         >
-          <div className="flex items-start justify-between">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1877f2] text-white">
-              <FacebookIcon size={24} />
-            </div>
-            <ArrowUpRight size={20} className="text-fog transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-snow" />
+          <div className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-2xl">
+            {FB_POSTS.map((src, i) => (
+              <div key={src} className="relative aspect-square overflow-hidden">
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 33vw, 13vw"
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]"
+                  style={{ transitionDelay: `${i * 40}ms` }}
+                />
+              </div>
+            ))}
           </div>
-          <div className="mt-10">
-            <div className="font-serif text-[34px] leading-none text-snow">Facebook</div>
-            <div className="mt-2 text-sm text-fog">1 700+ abonnés · nouvelles inscriptions et ventes</div>
+          <div className="flex flex-1 items-end justify-between gap-4 px-4 pb-3 pt-5">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1877f2] text-white">
+                <FacebookIcon size={22} />
+              </div>
+              <div>
+                <div className="font-serif text-[30px] leading-none text-snow">Facebook</div>
+                <div className="mt-1.5 text-sm text-fog">1 700+ abonnés · inscriptions et ventes</div>
+              </div>
+            </div>
+            <ArrowUpRight size={20} className="mb-1 shrink-0 text-fog transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-snow" />
           </div>
         </a>
 
@@ -79,19 +99,35 @@ export default function SocialSection() {
         <a
           href={SOCIALS.tiktok.url}
           {...ext}
-          className="spotlight group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_15%_85%,rgba(37,244,238,0.16),transparent_55%),radial-gradient(circle_at_90%_10%,rgba(254,44,85,0.22),transparent_55%),#06080d] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-white/30"
+          className="spotlight group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink2 p-3 transition-all duration-500 hover:-translate-y-1 hover:border-white/25"
         >
-          <div className="flex items-start justify-between">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black text-white ring-1 ring-white/15 [filter:drop-shadow(2px_0_0_rgba(254,44,85,0.7))_drop-shadow(-2px_0_0_rgba(37,244,238,0.7))]">
-              <TikTokIcon size={22} />
-            </div>
-            <ArrowUpRight size={20} className="text-fog transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-snow" />
+          <div className="grid grid-cols-4 gap-1.5 overflow-hidden rounded-2xl">
+            {TT_VIDEOS.map((src, i) => (
+              <div key={src} className="relative aspect-[9/16] overflow-hidden">
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 25vw, 10vw"
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]"
+                  style={{ transitionDelay: `${i * 40}ms` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                <Play size={14} fill="currentColor" className="absolute bottom-2 left-2 text-white/90" />
+              </div>
+            ))}
           </div>
-          <div className="mt-10">
-            <div className="font-serif text-[34px] leading-none text-snow">TikTok</div>
-            <div className="mt-2 text-sm text-fog">
-              {SOCIALS.tiktok.handle} · visites vidéo et conseils
+          <div className="flex flex-1 items-end justify-between gap-4 px-4 pb-3 pt-5">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-black text-white ring-1 ring-white/15 [filter:drop-shadow(2px_0_0_rgba(254,44,85,0.7))_drop-shadow(-2px_0_0_rgba(37,244,238,0.7))]">
+                <TikTokIcon size={20} />
+              </div>
+              <div>
+                <div className="font-serif text-[30px] leading-none text-snow">TikTok</div>
+                <div className="mt-1.5 text-sm text-fog">{SOCIALS.tiktok.handle} · visites vidéo et conseils</div>
+              </div>
             </div>
+            <ArrowUpRight size={20} className="mb-1 shrink-0 text-fog transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-snow" />
           </div>
         </a>
       </div>

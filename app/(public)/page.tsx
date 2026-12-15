@@ -11,7 +11,7 @@ import ListingsGrid from '@/components/home/ListingsGrid'
 import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker from '@/components/home/ReviewTicker'
 import { AMBIANCE, AREAS, HERO_PERSON, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
-import { ClipboardList, Clock, Handshake, Landmark, Mail, MapPin, MessageSquareText, Phone, ShieldCheck } from 'lucide-react'
+import { Check, Mail, MapPin, Phone } from 'lucide-react'
 
 const wrap = 'mx-auto w-full max-w-[1320px] px-6 md:px-10'
 
@@ -20,15 +20,6 @@ const STEPS = [
   { n: '02', when: 'Du jeudi au dimanche', title: 'Lancer', text: 'Mise en ligne le jeudi, juste avant la fin de semaine. Diffusion, publicité ciblée, porte-à-porte, puis visite libre le dimanche.' },
   { n: '03', when: 'Jours 1 à 30', title: 'Accélérer', text: 'Visites, rétroaction des visiteurs, compte rendu chaque semaine. Bilans aux jours 14 et 30, chiffres à l’appui.' },
   { n: '04', when: "De l'offre au notaire", title: 'Conclure', text: 'Chaque offre analysée avec vous, une négociation serrée, la période conditionnelle supervisée jusqu’à la signature.' },
-]
-
-const VALUES = [
-  { icon: Clock, title: 'Une réponse le jour même', text: 'Vous me joignez directement, par texto, appel ou courriel. Pas de boîte vocale qui traîne.' },
-  { icon: ClipboardList, title: 'Un plan clair avant de commencer', text: 'Le prix appuyé sur les ventes récentes du secteur, les photos pro et le calendrier de lancement, expliqués noir sur blanc.' },
-  { icon: MessageSquareText, title: 'Un compte rendu chaque semaine', text: 'Visites, commentaires des visiteurs et statistiques. Bilan complet aux jours 14 et 30.' },
-  { icon: Handshake, title: 'Chaque offre analysée avec vous', text: 'Prix, financement, conditions, délais : on regarde tout ensemble, puis je négocie fermement.' },
-  { icon: Landmark, title: 'L’œil d’un ancien banquier', text: 'Pour les acheteurs : préapprobation, mise de fonds, budget réel. On part sur des bases solides.' },
-  { icon: ShieldCheck, title: 'Tranquilli-T, à mes frais', text: 'La protection RE/MAX Tranquilli-T est incluse pour chaque client : délai, désistement et assistance juridique.' },
 ]
 
 function Portrait({ className = '', priority = false }: { className?: string; priority?: boolean }) {
@@ -304,59 +295,61 @@ export default function HomePage() {
 
       {/* ═════════════ QUI SUIS-JE ═════════════ */}
       <section id="about" className="relative overflow-hidden border-y border-white/10 bg-ink2/40 py-20 md:py-28">
-        <div className={`${wrap} grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
+        <div className={wrap}>
           <Reveal>
-            <div className="relative">
-              <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
-              <div className="glass-tint absolute -bottom-6 right-6 rounded-2xl px-5 py-4">
-                <div className="font-serif text-2xl text-snow">Médéric Souccar</div>
-                <div className="text-2xs uppercase tracking-[0.16em] text-crimson-soft">Courtier immobilier · RE/MAX Vision</div>
-              </div>
+            <div className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-ash">
+              <span className="h-px w-8 bg-white/30" />Qui suis-je
             </div>
+            <h2 className="mb-14 max-w-[1100px] font-serif text-[clamp(40px,5.6vw,84px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow md:mb-20">
+              De la banque TD au courtier qui met{' '}
+              <em className="font-light italic text-ash">votre maison en vedette.</em>
+            </h2>
           </Reveal>
 
-          <div>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal>
-              <div className="eyebrow mb-5">Qui suis-je</div>
-              <h2 className="mb-7 font-serif text-[clamp(34px,4vw,56px)] font-normal leading-[1.08] text-snow">
-                Un seul interlocuteur, <em className="font-light italic text-ash">du premier café aux clés.</em>
-              </h2>
-              <p className="mb-5 max-w-[620px] text-lg leading-[1.85] text-snow/85">
-                Je m&apos;appelle Médéric Souccar, je suis originaire de Gatineau et je suis courtier immobilier
-                résidentiel chez RE/MAX Vision. Avant l&apos;immobilier, j&apos;ai travaillé en banque chez TD Canada
-                Trust, puis en location résidentielle. J&apos;y ai appris à lire un dossier de financement et à
-                comprendre ce que les acheteurs d&apos;ici recherchent vraiment.
-              </p>
-              <p className="mb-5 max-w-[620px] text-lg leading-[1.85] text-snow/85">
-                J&apos;ai deux AEC, en courtage résidentiel et en courtage commercial. Sur les réseaux sociaux, je
-                présente mes propriétés en vidéo, pour qu&apos;elle soit vue par les acheteurs de la région bien
-                au-delà de Centris.
-              </p>
-              <p className="mb-10 max-w-[620px] text-lg leading-[1.85] text-snow/85">
-                Ma façon de travailler est simple&nbsp;: vous traitez avec moi, du début à la fin. Pas de
-                transfert à un adjoint, pas de message qui reste sans réponse. Je vous dis les choses
-                franchement, chiffres à l&apos;appui, pour que chaque décision soit la vôtre.
-              </p>
+              <Portrait className="aspect-[4/5] rounded-[28px] border border-white/10 bg-ink2" />
             </Reveal>
-            <Reveal>
-              <h3 className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-snow">
-                <span className="h-px w-8 bg-crimson-bright" />À quoi vous attendre avec moi
-              </h3>
-            </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {VALUES.map((v, i) => (
-                <Reveal key={v.title} delay={i * 80}>
-                  <div className="glass-tint flex h-full gap-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-crimson-bright/15">
-                      <v.icon size={19} strokeWidth={1.6} className="text-crimson-bright" />
-                    </span>
-                    <span>
-                      <span className="mb-1 block text-md font-semibold text-snow">{v.title}</span>
-                      <span className="block text-[15px] leading-[1.7] text-snow/75">{v.text}</span>
-                    </span>
-                  </div>
-                </Reveal>
-              ))}
+
+            <div>
+              <Reveal>
+                <p className="mb-6 text-lg leading-[1.85] text-snow/80">
+                  Je viens de Gatineau. Avant l&apos;immobilier, j&apos;ai travaillé{' '}
+                  <strong className="font-semibold text-snow">en banque chez TD Canada Trust</strong>, puis en{' '}
+                  <strong className="font-semibold text-snow">location résidentielle</strong>. J&apos;y ai appris à lire
+                  un dossier de financement et à comprendre ce que les acheteurs d&apos;ici recherchent vraiment.
+                </p>
+                <p className="mb-6 text-lg leading-[1.85] text-snow/80">
+                  Aujourd&apos;hui, je suis courtier immobilier résidentiel chez{' '}
+                  <strong className="font-semibold text-snow">RE/MAX Vision</strong>, avec deux AEC en courtage
+                  résidentiel et commercial. En 2026, j&apos;ai conclu{' '}
+                  <strong className="font-semibold text-snow">plus de 7 M$ en ventes</strong>.
+                </p>
+                <p className="mb-10 text-lg leading-[1.85] text-snow/80">
+                  Je présente mes propriétés en vidéo sur mes réseaux, qui ont fait{' '}
+                  <strong className="font-semibold text-snow">500 000+ vues en 90 jours</strong>, pour qu&apos;elles
+                  soient vues bien au-delà de Centris. Et vous traitez avec moi du début à la fin&nbsp;: pas
+                  d&apos;adjoint, pas de message sans réponse, des décisions chiffres à l&apos;appui.
+                </p>
+              </Reveal>
+              <Reveal>
+                <ul className="border-t border-white/10">
+                  {[
+                    '7 M$+ en ventes réalisées en 2026',
+                    'Courtier immobilier résidentiel chez RE/MAX Vision, à Gatineau',
+                    'Ancien de TD Canada Trust : le financement, je connais',
+                    'Deux AEC : courtage résidentiel et courtage commercial',
+                    '500 000+ vues sur mes réseaux en 90 jours',
+                    `Note de ${String(STATS.googleRating ?? '').replace('.', ',')} sur Google (${STATS.googleCount} avis)`,
+                    'Protection RE/MAX Tranquilli-T incluse pour chaque client',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-4 border-b border-white/10 py-4 text-md text-snow/90">
+                      <Check size={18} strokeWidth={2.2} className="mt-0.5 shrink-0 text-ash" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             </div>
           </div>
         </div>
