@@ -163,9 +163,9 @@ export const LISTINGS: Listing[] = [
  * ce ne sont pas des propriétés à vendre ni des ventes de Médéric.
  */
 export const AMBIANCE = {
-  hero: '/ambiance/maison-drone.jpg',
-  heroMobile: '/ambiance/maison-drone-v.jpg',
-  heroVideo: '/ambiance/maison-drone.mp4' as string | null,
+  hero: '/ambiance/maison-classique.jpg',
+  heroMobile: '/ambiance/maison-classique-v.jpg',
+  heroVideo: '/ambiance/maison-classique.mp4' as string | null,
   interior: '/ambiance/ete-interieur.jpg',
   interiorVideo: '/ambiance/salon-vivant.mp4' as string | null,
   aerial: '/ambiance/ete-aerien.jpg',
