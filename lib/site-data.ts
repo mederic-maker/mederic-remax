@@ -166,8 +166,8 @@ export const AMBIANCE = {
   hero: '/ambiance/maison-classique.jpg',
   heroMobile: '/ambiance/maison-classique-v.jpg',
   heroVideo: '/ambiance/maison-classique.mp4' as string | null,
-  interior: '/ambiance/ete-interieur.jpg',
-  interiorVideo: '/ambiance/salon-vivant.mp4' as string | null,
+  interior: '/ambiance/salon-classique.jpg',
+  interiorVideo: '/ambiance/salon-classique.mp4' as string | null,
   aerial: '/ambiance/ete-aerien.jpg',
 }
 

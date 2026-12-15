@@ -285,11 +285,11 @@ export default function HomePage() {
             {STEPS.map((st, i) => (
               <Reveal key={st.n} delay={i * 110} className="relative">
                 <div className="group flex h-full flex-col items-center text-center">
-                  <span className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-crimson-bright font-serif text-2xl text-white ring-4 ring-white/15 shadow-[0_12px_30px_-8px_rgba(229,48,62,0.8)] transition-transform duration-300 group-hover:scale-110">
+                  <span className="relative z-10 mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-[#2a2b2e] font-serif text-2xl text-snow ring-4 ring-black/20 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:scale-110">
                     {i + 1}
                   </span>
                   <div className="glass-tint flex h-full w-full flex-col rounded-2xl p-6 text-left transition-transform duration-300 group-hover:-translate-y-1">
-                    <span className="mb-3 self-start rounded-full bg-crimson-bright/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-crimson-soft">
+                    <span className="mb-3 self-start rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-snow/75">
                       {st.when}
                     </span>
                     <h3 className="mb-3 font-serif text-3xl text-snow">{st.title}</h3>

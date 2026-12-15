@@ -48,14 +48,14 @@ export default function IntentPicker() {
             onClick={() => goToContact(it.message)}
             className="glass-btn group relative flex items-center gap-4 rounded-2xl px-4 py-4 text-left sm:flex-col sm:items-start sm:gap-4 sm:px-5 sm:py-6"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-crimson-bright text-white shadow-[0_8px_24px_-8px_rgba(229,48,62,0.7)] transition-transform duration-300 group-hover:scale-110">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-snow transition-transform duration-300 group-hover:scale-110">
               <it.icon size={22} strokeWidth={1.8} />
             </span>
             <span className="flex-1">
               <span className="block text-lg font-semibold text-snow sm:text-xl">{it.title}</span>
               <span className="mt-1 block text-[15px] leading-snug text-snow/85">{it.sub}</span>
             </span>
-            <span className="flex items-center gap-1 text-sm font-medium text-crimson-bright sm:mt-auto">
+            <span className="flex items-center gap-1 text-sm font-medium text-snow/75 transition-colors group-hover:text-snow sm:mt-auto">
               <span className="max-sm:hidden">Commencer</span>
               <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
