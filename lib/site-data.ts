@@ -169,6 +169,7 @@ export const AMBIANCE = {
   interior: '/ambiance/salon-classique.jpg',
   interiorVideo: '/ambiance/salon-classique.mp4' as string | null,
   aerial: '/ambiance/ete-aerien.jpg',
+  aerialVideo: '/ambiance/contact-drone.mp4' as string | null,
 }
 
 /** Photo détourée de Médéric, mise en vedette dans le haut de page. */

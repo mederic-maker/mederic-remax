@@ -35,7 +35,7 @@ export default function SalesMarquee({ sales }: { sales: Sale[] }) {
                   <span className="truncate text-sm text-snow">{s.address ?? s.area}</span>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white ${
-                      sold ? 'bg-crimson' : 'bg-navy'
+                      sold ? 'bg-crimson' : 'bg-[#3a3a3e]'
                     }`}
                   >
                     {sold ? 'Vendu' : 'Acheté'}

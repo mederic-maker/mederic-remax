@@ -35,7 +35,7 @@ export default function ReviewTicker({ reviews, rating, count, url }: {
                 aria-hidden={i >= reviews.length}
                 className="flex w-[360px] shrink-0 items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-3"
               >
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-navy to-crimson-deep text-xs font-medium text-white">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white">
                   {r.name.charAt(0)}
                 </span>
                 <span className="min-w-0">

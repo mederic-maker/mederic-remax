@@ -18,14 +18,14 @@ const config: Config = {
         border: '#e4e4e0',
         bg: '#f9f9f7',
         surface: '#f1f0ec',
-        // Palette sombre (site public) — noir bleuté
-        ink: '#05070c',
-        ink2: '#0a0e18',
-        ink3: '#101626',
-        line: '#1c2438',
+        // Palette sombre (site public) — noir et gris neutres
+        ink: '#0a0a0b',
+        ink2: '#121214',
+        ink3: '#1a1a1d',
+        line: '#2a2a2e',
         snow: '#f3f5fa',
-        fog: '#b6bdcc',
-        ash: '#8189a0',
+        fog: '#bdbdc2',
+        ash: '#8c8c93',
         accent: '#d6d6d0',
         'accent-soft': '#1e1e1d',
         // Couleurs RE/MAX, version sombre : bleu marin + rouge foncé

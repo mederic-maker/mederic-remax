@@ -41,7 +41,7 @@ function Card({ l, big = false }: { l: Listing; big?: boolean }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
         <span
           className={`absolute left-4 top-4 rounded-full px-3 py-1 text-2xs font-semibold uppercase tracking-[0.16em] text-white ${
-            l.rent ? 'bg-navy' : 'bg-crimson'
+            l.rent ? 'bg-[#3a3a3e]' : 'bg-crimson'
           }`}
         >
           {l.rent ? 'À louer' : 'À vendre'}
@@ -57,8 +57,8 @@ function Card({ l, big = false }: { l: Listing; big?: boolean }) {
           <div className="mt-2 text-md text-snow">{l.address}</div>
           <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fog">
             <span>{l.city} · {l.type}</span>
-            <span className="flex items-center gap-1.5"><BedDouble size={14} className="text-navy-soft" /> {l.beds}</span>
-            <span className="flex items-center gap-1.5"><Bath size={14} className="text-navy-soft" /> {l.baths}</span>
+            <span className="flex items-center gap-1.5"><BedDouble size={14} className="text-ash" /> {l.beds}</span>
+            <span className="flex items-center gap-1.5"><Bath size={14} className="text-ash" /> {l.baths}</span>
           </div>
           <button
             type="button"

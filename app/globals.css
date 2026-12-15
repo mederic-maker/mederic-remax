@@ -60,14 +60,14 @@
     @apply text-snow border-snow/25 rounded-full hover:bg-snow hover:text-ink hover:border-snow;
   }
   .theme-dark .eyebrow {
-    @apply text-navy-soft before:bg-crimson-bright;
+    @apply text-ash before:bg-crimson-bright;
   }
   .theme-dark .section-title {
     @apply text-snow;
   }
   .theme-dark .input-field {
     @apply bg-ink2/80 border-line text-snow placeholder-[#4a5268] rounded-xl
-    focus:border-navy-bright/70 focus:ring-navy-bright/20;
+    focus:border-white/30 focus:ring-white/10;
   }
   .theme-dark .label {
     @apply text-fog;
@@ -83,7 +83,7 @@
     @apply bg-white/[0.04] border border-white/10 backdrop-blur-xl
     shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)];
   }
-  /* Verre teinté bleu marin : transparent mais lisible */
+  /* Verre teinté gris foncé : transparent mais lisible */
   .glass-tint {
     background: linear-gradient(145deg, rgba(48, 49, 52, 0.55) 0%, rgba(30, 31, 33, 0.62) 55%, rgba(18, 18, 20, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -135,16 +135,16 @@
     border-radius: inherit;
     opacity: 0;
     transition: opacity 0.4s ease;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 192, 245, 0.16), transparent 45%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 45%);
   }
   .spotlight:hover::before { opacity: 1; }
 
-  /* Fond général : halo bleu marin et rouge très discret, fixe derrière tout le site */
+  /* Fond général : dégradé gris foncé neutre, fixe derrière tout le site */
   .site-ambient {
     background:
-      radial-gradient(900px 600px at 0% 0%, rgba(18, 48, 112, 0.22), transparent 60%),
-      radial-gradient(800px 600px at 100% 100%, rgba(125, 11, 21, 0.18), transparent 60%),
-      #05070c;
+      radial-gradient(900px 600px at 0% 0%, rgba(60, 60, 64, 0.22), transparent 60%),
+      radial-gradient(800px 600px at 100% 100%, rgba(40, 40, 44, 0.25), transparent 60%),
+      #0a0a0b;
     background-attachment: fixed;
   }
 

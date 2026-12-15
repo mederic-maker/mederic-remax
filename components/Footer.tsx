@@ -7,7 +7,7 @@ import { InstagramIcon, FacebookIcon, TikTokIcon } from '@/components/home/Socia
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink border-t border-white/10 text-snow">
-      <div aria-hidden className="h-[3px] w-full bg-gradient-to-r from-navy via-white/70 to-crimson" />
+      <div aria-hidden className="h-[3px] w-full bg-gradient-to-r from-white/10 via-white/40 to-crimson" />
       <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
         {/* Marque */}
         <div>

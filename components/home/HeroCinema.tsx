@@ -30,8 +30,8 @@ export default function HeroCinema({ image, imageMobile, video }: { image: strin
       </div>
 
       {/* Voiles : lisibilité du texte à gauche, fondu vers le bas */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,7,12,0.86)_0%,rgba(5,7,12,0.55)_32%,rgba(5,7,12,0.05)_58%,rgba(5,7,12,0.1)_100%)] max-md:bg-[linear-gradient(180deg,rgba(5,7,12,0.75)_0%,rgba(5,7,12,0.5)_40%,rgba(5,7,12,0.15)_70%,rgba(5,7,12,0.9)_100%)]" />
-      <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[rgba(5,7,12,0.8)] to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,11,0.86)_0%,rgba(10,10,11,0.55)_32%,rgba(10,10,11,0.05)_58%,rgba(10,10,11,0.1)_100%)] max-md:bg-[linear-gradient(180deg,rgba(10,10,11,0.75)_0%,rgba(10,10,11,0.5)_40%,rgba(10,10,11,0.15)_70%,rgba(10,10,11,0.9)_100%)]" />
+      <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-[rgba(10,10,11,0.8)] to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
     </div>
   )

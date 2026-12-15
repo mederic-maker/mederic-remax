@@ -35,7 +35,7 @@ function Portrait({ className = '', priority = false }: { className?: string; pr
           sizes="(max-width: 1024px) 100vw, 45vw"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[linear-gradient(170deg,#0d1424,#05070c)]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[linear-gradient(170deg,#1a1a1d,#0a0a0b)]">
           <Todo>PORTRAIT</Todo>
         </div>
       )}
@@ -197,7 +197,6 @@ export default function HomePage() {
       {/* ═════════════ INSCRIPTIONS ═════════════ */}
       {LISTINGS.length > 0 && (
         <section id="inscriptions" className="relative py-20 md:py-28">
-          <div aria-hidden className="pointer-events-none absolute right-0 top-20 h-[480px] w-[480px] rounded-full bg-navy-bright/[0.08] blur-[140px]" />
           <div className={`${wrap} relative`}>
             <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
@@ -221,7 +220,7 @@ export default function HomePage() {
       )}
       {/* ═════════════ RÉSULTATS ═════════════ */}
       {showSales && (
-        <section id="ventes" className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#070d1f_0%,#05070c_100%)] py-20 md:py-28">
+        <section id="ventes" className="relative overflow-hidden border-y border-white/10 bg-[linear-gradient(180deg,#141416_0%,#0a0a0b_100%)] py-20 md:py-28">
           <div className={wrap}>
             <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
@@ -261,7 +260,7 @@ export default function HomePage() {
               preload="metadata"
             />
           )}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,12,0.95)_0%,rgba(5,7,12,0.55)_35%,rgba(5,7,12,0.6)_65%,rgba(5,7,12,0.97)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,0.95)_0%,rgba(10,10,11,0.55)_35%,rgba(10,10,11,0.6)_65%,rgba(10,10,11,0.97)_100%)]" />
         </div>
         <div className={`${wrap} relative py-28 md:py-40`}>
           <Reveal className="mx-auto max-w-[980px] text-center">
@@ -356,7 +355,6 @@ export default function HomePage() {
       </section>
       {/* ═════════════ RÉSEAUX SOCIAUX ═════════════ */}
       <section id="reseaux" className="relative overflow-hidden py-20 md:py-28">
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-crimson/[0.08] blur-[150px]" />
         <div className={`${wrap} relative`}>
           <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
@@ -386,7 +384,20 @@ export default function HomePage() {
       <section id="contact" className="grain relative overflow-hidden border-t border-white/10 py-24 md:py-32">
         <div aria-hidden className="absolute inset-0">
           <Image src={AMBIANCE.aerial} alt="" fill sizes="100vw" className="object-cover opacity-40" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,rgba(5,7,12,0.7)_40%,rgba(7,15,36,0.85)_100%)]" />
+          {AMBIANCE.aerialVideo && (
+            <video
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover opacity-40"
+              src={AMBIANCE.aerialVideo}
+              poster={AMBIANCE.aerial}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          )}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,#0a0a0b_0%,rgba(10,10,11,0.7)_40%,rgba(18,18,20,0.85)_100%)]" />
         </div>
         <div className={`${wrap} relative grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20`}>
           <Reveal>

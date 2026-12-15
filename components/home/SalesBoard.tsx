@@ -27,7 +27,7 @@ function SaleCard({ sale }: { sale: Sale }) {
             sizes="(max-width: 1024px) 50vw, 25vw"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(59,108,240,0.28),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(179,18,31,0.28),transparent_55%),linear-gradient(160deg,#0d1424,#05070c)]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%),linear-gradient(160deg,#1c1c1f,#0a0a0b)]">
             <Image src="/brand/monogramme-blanc.png" alt="" width={86} height={78} className="opacity-80" />
             <span className="font-serif text-4xl uppercase tracking-[0.06em] text-snow">{sold ? 'Vendu' : 'Acheté'}</span>
             <span className="text-2xs uppercase tracking-[0.2em] text-fog">{sale.city}</span>
@@ -39,7 +39,7 @@ function SaleCard({ sale }: { sale: Sale }) {
           <div className="font-serif text-[19px] leading-tight text-snow sm:text-[24px]">{sale.address ?? sale.area}</div>
           <span
             className={`mt-1 shrink-0 rounded-full px-2.5 py-1 text-2xs font-semibold uppercase tracking-[0.14em] text-white ${
-              sold ? 'bg-crimson' : 'bg-navy'
+              sold ? 'bg-crimson' : 'bg-[#3a3a3e]'
             }`}
           >
             {sold ? 'Vendu' : 'Acheté'}

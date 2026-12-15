@@ -46,19 +46,19 @@ export default function Nav() {
           : 'bg-ink/0 border-transparent'
       }`}
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 h-[76px] flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Médéric Souccar, accueil">
-          <Image src="/brand/monogramme-blanc.png" alt="" width={44} height={40} priority className="h-9 w-auto transition-transform duration-500 group-hover:scale-105" />
+      <div className="mx-auto w-full max-w-[1400px] px-6 md:px-10 h-[76px] lg:h-[88px] flex items-center justify-between">
+        <Link href="/" className="group flex items-center gap-3 lg:gap-4" aria-label="Médéric Souccar, accueil">
+          <Image src="/brand/monogramme-blanc.png" alt="" width={44} height={40} priority className="h-10 w-auto sm:h-12 lg:h-10 xl:h-14 transition-transform duration-500 group-hover:scale-105" />
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-[17px] font-medium uppercase tracking-[0.16em] text-snow sm:text-[19px] sm:tracking-[0.18em]">Médéric Souccar</span>
-            <span className="mt-1 hidden text-[9px] uppercase tracking-[0.28em] text-ash transition-colors group-hover:text-snow sm:block">
+            <span className="font-serif text-[19px] font-medium uppercase tracking-[0.14em] text-snow sm:text-[24px] sm:tracking-[0.16em] lg:whitespace-nowrap lg:text-[16px] xl:text-[26px] 2xl:text-[28px]">Médéric Souccar</span>
+            <span className="mt-1.5 hidden whitespace-nowrap text-[10px] lg:max-xl:hidden uppercase tracking-[0.28em] text-ash transition-colors group-hover:text-snow sm:block">
               Courtier immobilier · RE/MAX Vision
             </span>
           </span>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
           {LINKS.map((l) =>
             l.href ? (
               <Link
