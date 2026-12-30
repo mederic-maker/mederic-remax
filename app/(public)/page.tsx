@@ -8,6 +8,8 @@ import IntentPicker from '@/components/home/IntentPicker'
 import Todo from '@/components/home/Todo'
 import HeroCinema from '@/components/home/HeroCinema'
 import ListingsGrid from '@/components/home/ListingsGrid'
+import BuyerCTA from '@/components/home/BuyerCTA'
+import BuyerVideo from '@/components/home/BuyerVideo'
 import SocialSection from '@/components/home/SocialSection'
 import ReviewTicker from '@/components/home/ReviewTicker'
 import { AMBIANCE, AREAS, HERO_PERSON, DRAFT, LISTINGS, PORTRAIT, REVIEWS, SALES, STATS, computeStats } from '@/lib/site-data'
@@ -351,6 +353,30 @@ export default function HomePage() {
               </Reveal>
             </div>
           </div>
+        </div>
+      </section>
+      {/* ═════════════ ACHETEURS ═════════════ */}
+      <section id="acheteurs" className="relative overflow-hidden border-b border-white/10 py-20 md:py-28">
+        <div className={`${wrap} grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20`}>
+          <Reveal>
+            <div className="eyebrow mb-5">Acheteurs</div>
+            <h2 className="mb-7 font-serif text-[clamp(38px,5vw,72px)] font-normal leading-[1.02] tracking-[-0.01em] text-snow">
+              Acheter en 2027&nbsp;?
+              <em className="block font-light italic text-ash [text-wrap:balance]">Ayez quelqu&apos;un de votre bord.</em>
+            </h2>
+            <p className="mb-10 max-w-[560px] text-lg leading-[1.85] text-snow/80">
+              Le courtier sur la pancarte travaille pour le vendeur. Moi, je négocie pour vous&nbsp;: le prix, les
+              conditions, l&apos;inspection. Et si ce n&apos;est pas la bonne maison, je vous le dis.
+            </p>
+            <BuyerCTA />
+          </Reveal>
+          <Reveal>
+            <BuyerVideo
+              src="/videos/acheteurs-2027.mp4"
+              poster="/videos/acheteurs-2027.jpg"
+              label="Acheter en 2027, avec Médéric Souccar"
+            />
+          </Reveal>
         </div>
       </section>
       {/* ═════════════ RÉSEAUX SOCIAUX ═════════════ */}
